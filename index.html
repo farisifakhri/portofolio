@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Muhammad Fakhri Alfarisi — Portfolio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -20,23 +20,30 @@
     <div class="noise-overlay"></div>
     <canvas id="particle-canvas"></canvas>
 
-    <!-- NAVBAR -->
-    <nav>
+    <nav id="navbar">
         <div class="container">
             <div class="nav-wrapper">
-                <div class="logo">Fakhri<span class="dot">.</span></div>
-                <ul class="nav-links">
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#experience">Experience</a></li>
-                    <li><a href="#projects">Projects</a></li>
-                    <li><a href="#leadership">Leadership</a></li>
-                    <li><a href="#skills">Skills</a></li>
-                    <li><a href="#contact">Contact</a></li>
+                <a href="#about" class="logo">Fakhri<span class="dot">.</span></a>
+                
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="#about" class="nav-item">About</a></li>
+                    <li><a href="#experience" class="nav-item">Experience</a></li>
+                    <li><a href="#projects" class="nav-item">Projects</a></li>
+                    <li><a href="#leadership" class="nav-item">Leadership</a></li>
+                    <li><a href="#skills" class="nav-item">Skills</a></li>
+                    <li><a href="#certifications" class="nav-item">Awards</a></li>
+                    <li><a href="#contact" class="nav-cta">Contact Me</a></li>
+                </ul>
+
+                <button class="mobile-menu-btn" id="mobile-toggle" aria-label="Toggle Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
             </div>
         </div>
     </nav>
 
-    <!-- HERO -->
     <header id="about">
         <div class="container">
             <div class="header-grid">
@@ -49,37 +56,40 @@
                         <span class="gradient-text typing-text"></span>
                     </h1>
                     <p class="bio-text">
-                        Informatics Engineering student at UIN Jakarta (GPA 3.6) — building web solutions, officiating futsal at provincial level, and driving measurable impact across organizations. Hafidz 20 Juz &amp; Bronze Medalist in Physics.
+                        Informatics Engineering student at UIN Syarif Hidayatullah Jakarta (GPA 3.6) — building scalable web solutions, officiating futsal at provincial level, and driving measurable impact across organizations. Hafidz 20 Juz &amp; Physics Medalist.
                     </p>
                     <div class="social-buttons">
-                        <a href="https://www.linkedin.com/in/muhammad-fakhri-alfarisi-319904374/" class="social-btn linkedin" target="_blank">
-                            <i class="fab fa-linkedin"></i> LinkedIn
+                        <a href="https://www.linkedin.com/in/muhammad-fakhri-alfarisi-319904374/" class="social-btn linkedin" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-linkedin-in"></i> <span>LinkedIn</span>
                         </a>
-                        <a href="https://github.com/Farisifakhri" class="social-btn github" target="_blank">
-                            <i class="fab fa-github"></i> GitHub
+                        <a href="https://github.com/Farisifakhri" class="social-btn github" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-github"></i> <span>GitHub</span>
                         </a>
-                        <a href="https://instagram.com/farisi_fakhri26" class="social-btn instagram" target="_blank">
-                            <i class="fab fa-instagram"></i> Instagram
+                        <a href="https://instagram.com/farisi_fakhri26" class="social-btn instagram" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-instagram"></i> <span>Instagram</span>
                         </a>
                         <a href="mailto:mu.fakhrialfarisi@gmail.com" class="social-btn email">
-                            <i class="fas fa-envelope"></i> Email
+                            <i class="fas fa-envelope"></i> <span>Email</span>
                         </a>
                     </div>
                 </div>
+
                 <div class="hero-image">
-                    <div class="profile-ring">
-                        <img src="img/profile.JPG" alt="Muhammad Fakhri Alfarisi" class="profile-pic">
-                    </div>
-                    <div class="profile-badge">
-                        <i class="fas fa-whistle"></i> Provincial Referee
-                    </div>
-                    <div class="floating-card fc-1">
-                        <i class="fas fa-code"></i>
-                        <span>Web Dev</span>
-                    </div>
-                    <div class="floating-card fc-2">
-                        <i class="fas fa-book-quran"></i>
-                        <span>Hafidz 20 Juz</span>
+                    <div class="profile-container">
+                        <div class="profile-ring">
+                            <img src="img/profile.JPG" alt="Muhammad Fakhri Alfarisi" class="profile-pic">
+                        </div>
+                        <div class="profile-badge">
+                            <i class="fas fa-bullhorn"></i> Provincial Referee
+                        </div>
+                        <div class="floating-card fc-1">
+                            <i class="fas fa-code"></i>
+                            <span>Web Dev</span>
+                        </div>
+                        <div class="floating-card fc-2">
+                            <i class="fas fa-book-quran"></i>
+                            <span>Hafidz 20 Juz</span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -89,29 +99,27 @@
     <main>
         <div class="container">
 
-            <!-- STATS -->
             <section id="stats" class="hidden-bottom">
                 <div class="stats-grid">
                     <div class="stat-card">
-                        <div class="stat-number">3.6</div>
+                        <div class="stat-number" data-target="3.6" data-type="decimal">3.6</div>
                         <div class="stat-label">GPA — Informatics, UIN Jakarta</div>
                     </div>
                     <div class="stat-card">
-                        <div class="stat-number">20+</div>
-                        <div class="stat-label">MSMEs Guided (Halal Certification)</div>
+                        <div class="stat-number" data-target="20" data-suffix="+">20+</div>
+                        <div class="stat-label">MSMEs Guided (Halal Cert.)</div>
                     </div>
                     <div class="stat-card">
-                        <div class="stat-number">10K+</div>
+                        <div class="stat-number" data-target="10" data-suffix="K+">10K+</div>
                         <div class="stat-label">Monthly Visitors (ldksyah.id)</div>
                     </div>
                     <div class="stat-card">
-                        <div class="stat-number">200+</div>
-                        <div class="stat-label">Participants — Prisma Cup 2025</div>
+                        <div class="stat-number" data-target="200" data-suffix="+">200+</div>
+                        <div class="stat-label">Participants — Prisma Cup</div>
                     </div>
                 </div>
             </section>
 
-            <!-- EDUCATION -->
             <section id="education" class="hidden-bottom">
                 <h2 class="section-title">Education</h2>
                 <div class="glass-card">
@@ -122,7 +130,7 @@
                         <div>
                             <h3>Bachelor of Science in Informatics Engineering</h3>
                             <span class="year">August 2023 — Expected July 2027</span>
-                            <span class="role">UIN Syarif Hidayatullah Jakarta | South Tangerang, Indonesia</span>
+                            <span class="role">UIN Syarif Hidayatullah Jakarta · South Tangerang, Indonesia</span>
                         </div>
                     </div>
                     <div class="highlight-box">
@@ -130,16 +138,15 @@
                     </div>
                     <div class="edu-courses mt-2">
                         <span class="course-tag">Software Engineering</span>
-                        <span class="course-tag">Databases</span>
+                        <span class="course-tag">Database Systems</span>
                         <span class="course-tag">Computer Networks</span>
-                        <span class="course-tag">Web Application Development</span>
+                        <span class="course-tag">Web Application Dev</span>
                         <span class="course-tag">Artificial Intelligence</span>
                         <span class="course-tag">Machine Learning</span>
                     </div>
                 </div>
             </section>
 
-            <!-- EXPERIENCE -->
             <section id="experience">
                 <h2 class="section-title">Experience</h2>
                 <div class="timeline">
@@ -149,7 +156,7 @@
                         <div class="glass-card">
                             <h3>Licensed Provincial Futsal Referee <span class="level-badge">Level 2</span></h3>
                             <span class="org">Asprov Banten, Indonesia | February 2026 – Present</span>
-                            <p>Officiate provincial-level matches with strict adherence to FIFA/AFC Laws of the Game. Execute standardized signals with high precision — scored <strong>90/100</strong> in signal movement evaluation. Analyze complex human movements in real-time high-pressure scenarios for split-second decisions. Leverage expertise in human kinetics to assist in development of motion-tracking algorithms for sports analytics.</p>
+                            <p>Officiate provincial-level matches with strict adherence to FIFA/AFC Laws of the Game. Execute standardized signals with high precision — scored <strong>90/100</strong> in signal movement evaluation. Analyze complex human movements in real-time high-pressure scenarios for split-second decisions.</p>
                             <div class="experience-metrics">
                                 <span><i class="fas fa-check-circle"></i> Level 2 Banten License</span>
                                 <span><i class="fas fa-check-circle"></i> 90/100 Signal Evaluation</span>
@@ -163,7 +170,7 @@
                         <div class="glass-card">
                             <h3>Halal Product Process Companion</h3>
                             <span class="org">Istiqlal Halal Center (under BPJPH) | Jakarta, Indonesia | August 2025 – Present</span>
-                            <p>Guided <strong>20+ MSMEs</strong> through the comprehensive halal certification self-declare process from initial application to certificate issuance. Reviewed and verified all documents ensuring 100% compliance with BPJPH standards. Educated business owners on the Halal Product Assurance System (SJPH) and facilitated communication between owners and the Halal Inspection Agency (LPH). Provided strategic consultation for the upcoming "Halal Mandatory 2026" regulations.</p>
+                            <p>Guided <strong>20+ MSMEs</strong> through the comprehensive halal certification self-declare process. Reviewed and verified compliance documents ensuring 100% standard alignment with BPJPH regulations.</p>
                             <div class="experience-metrics">
                                 <span><i class="fas fa-check-circle"></i> 20+ MSMEs Guided</span>
                                 <span><i class="fas fa-check-circle"></i> 100% BPJPH Compliance</span>
@@ -177,7 +184,7 @@
                         <div class="glass-card">
                             <h3>Administrative Assistant</h3>
                             <span class="org">Aila Raeez Utama | Tangerang, Indonesia | January 2024 – July 2025</span>
-                            <p>Managed end-to-end data entry for Umrah pilgrims into the Ministry of Religion's official SISKOPATUH system ensuring <strong>100% data accuracy</strong>. Meticulously verified passports, visas, airline tickets, and insurance policies for all pilgrims. Prepared identification cards and served as a key point of contact for documentation inquiries.</p>
+                            <p>Managed data entry for Umrah pilgrims into the Ministry of Religious Affairs' SISKOPATUH system ensuring <strong>100% data accuracy</strong> and verified flight, visa, and passport details.</p>
                             <div class="experience-metrics">
                                 <span><i class="fas fa-check-circle"></i> SISKOPATUH System</span>
                                 <span><i class="fas fa-check-circle"></i> 100% Data Accuracy</span>
@@ -191,7 +198,7 @@
                         <div class="glass-card">
                             <h3>Staff of Skills and Education</h3>
                             <span class="org">Ma'had al-Jami'ah UIN Syarif Hidayatullah Jakarta | July 2024 – July 2025</span>
-                            <p>Designed and executed soft skill and educational development programs for Ma'had residents. Led and managed teams in organizing various events demonstrating effective leadership and time management. Served as public relations liaison between Ma'had and external parties for collaborative activities.</p>
+                            <p>Designed and executed soft skill development programs for Ma'had residents, leading event teams and bridging communications with external partners.</p>
                             <div class="experience-metrics">
                                 <span><i class="fas fa-check-circle"></i> Program Design</span>
                                 <span><i class="fas fa-check-circle"></i> Team Leadership</span>
@@ -203,9 +210,8 @@
                 </div>
             </section>
 
-            <!-- PROJECTS -->
             <section id="projects">
-                <h2 class="section-title">Projects</h2>
+                <h2 class="section-title">Featured Projects</h2>
                 <div class="grid-layout">
 
                     <div class="glass-card project-card hidden-bottom">
@@ -217,13 +223,13 @@
                             </div>
                         </div>
                         <h3>LDK Syahid Portal</h3>
-                        <p>Official university portal for LDK Syahid UIN Jakarta. Led the UI/UX Modernization Project — redesigning the interface and implementing new features. Managing as Superadmin &amp; Web Developer with 10K+ monthly visitors.</p>
+                        <p>Official portal for LDK Syahid UIN Jakarta. Modernized UI/UX, implemented organizational database features, serving 10K+ monthly visitors as Superadmin & Developer.</p>
                         <div class="project-meta">
-                            <span><i class="fas fa-users"></i> 10K+ Monthly Users</span>
+                            <span><i class="fas fa-users"></i> 10K+ Users</span>
                             <span><i class="fas fa-server"></i> 99.9% Uptime</span>
                         </div>
                         <div class="project-links">
-                            <a href="https://ldksyah.id" class="btn-small live" target="_blank">
+                            <a href="https://ldksyah.id" class="btn-small live" target="_blank" rel="noopener noreferrer">
                                 <i class="fas fa-external-link-alt"></i> Visit Site
                             </a>
                         </div>
@@ -234,17 +240,17 @@
                             <div class="project-icon"><i class="fas fa-running"></i></div>
                             <div class="badges">
                                 <span class="badge-status">Active</span>
-                                <span class="badge-tech">Python</span>
+                                <span class="badge-tech">Python / YOLO</span>
                             </div>
                         </div>
-                        <h3>Sports Analytics — Motion Tracking</h3>
-                        <p>Applying human kinetics expertise from provincial futsal refereeing to assist in developing motion-tracking algorithms for sports analytics. Bridges the gap between domain sports knowledge and technology.</p>
+                        <h3>Sports Motion Analytics</h3>
+                        <p>Leveraging human kinetics and sports officiating rules to engineer motion-tracking computer vision algorithms for referee performance analysis.</p>
                         <div class="project-meta">
-                            <span><i class="fas fa-chart-line"></i> Sports Analytics</span>
-                            <span><i class="fas fa-running"></i> Motion Tracking</span>
+                            <span><i class="fas fa-chart-line"></i> Analytics</span>
+                            <span><i class="fas fa-video"></i> Computer Vision</span>
                         </div>
                         <div class="project-links">
-                            <a href="https://github.com/Farisifakhri" class="btn-small github" target="_blank">
+                            <a href="https://github.com/Farisifakhri" class="btn-small github" target="_blank" rel="noopener noreferrer">
                                 <i class="fab fa-github"></i> GitHub
                             </a>
                         </div>
@@ -255,55 +261,17 @@
                             <div class="project-icon"><i class="fas fa-trophy"></i></div>
                             <div class="badges">
                                 <span class="badge-status">Completed</span>
-                                <span class="badge-tech">Event System</span>
+                                <span class="badge-tech">Event Mgmt</span>
                             </div>
                         </div>
                         <h3>Prisma Cup 2025</h3>
-                        <p>Orchestrated a multi-sport tournament (Futsal, Badminton, E-Sports) for local youth as Event Division Coordinator. Managed scheduling, technical meetings, and logistics for 200+ participants.</p>
+                        <p>Multi-sport tournament (Futsal, Badminton, E-Sports) coordinator for youth development, managing logistics, scheduling, and brackets for 200+ athletes.</p>
                         <div class="project-meta">
-                            <span><i class="fas fa-users"></i> 200+ Participants</span>
-                            <span><i class="fas fa-calendar-check"></i> Multi-Sport Tournament</span>
+                            <span><i class="fas fa-users"></i> 200+ Athletes</span>
+                            <span><i class="fas fa-calendar-check"></i> Tournament</span>
                         </div>
                         <div class="project-links">
-                            <a href="#" class="btn-small demo"><i class="fas fa-info-circle"></i> Details</a>
-                        </div>
-                    </div>
-
-                    <div class="glass-card project-card hidden-bottom">
-                        <div class="card-header">
-                            <div class="project-icon"><i class="fas fa-briefcase"></i></div>
-                            <div class="badges">
-                                <span class="badge-status">Active</span>
-                                <span class="badge-tech">Program Design</span>
-                            </div>
-                        </div>
-                        <h3>Syahid Carrier — Career Dev Program</h3>
-                        <p>Initiated and supervised "Syahid Carrier", a career development program with CV workshops and talk shows preparing UIN Jakarta students for the professional world.</p>
-                        <div class="project-meta">
-                            <span><i class="fas fa-chalkboard-teacher"></i> CV Workshops</span>
-                            <span><i class="fas fa-microphone"></i> Talk Shows</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="#" class="btn-small demo"><i class="fas fa-info-circle"></i> Details</a>
-                        </div>
-                    </div>
-
-                    <div class="glass-card project-card hidden-bottom">
-                        <div class="card-header">
-                            <div class="project-icon"><i class="fas fa-mosque"></i></div>
-                            <div class="badges">
-                                <span class="badge-status">Completed</span>
-                                <span class="badge-tech">Infrastructure</span>
-                            </div>
-                        </div>
-                        <h3>Faculty Musala Renovation Project</h3>
-                        <p>Spearheaded renovation of the new Faculty Musala (1st Floor) as Chairman. Managed planning, logistics, and execution — culminating in the official inauguration. Established the first faculty-level mosque community and authored the constitution (AD/ART).</p>
-                        <div class="project-meta">
-                            <span><i class="fas fa-tools"></i> Infrastructure</span>
-                            <span><i class="fas fa-handshake"></i> Stakeholder Management</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="#" class="btn-small demo"><i class="fas fa-info-circle"></i> Details</a>
+                            <a href="#leadership" class="btn-small demo"><i class="fas fa-info-circle"></i> Details</a>
                         </div>
                     </div>
 
@@ -315,14 +283,14 @@
                                 <span class="badge-tech">HTML/CSS/JS</span>
                             </div>
                         </div>
-                        <h3>Personal Portfolio</h3>
-                        <p>This portfolio — built from scratch with glassmorphism design, custom dual cursor, particle trail, 3D tilt cards, scroll animations, and typing effects for a modern developer experience.</p>
+                        <h3>Modern Portfolio Website</h3>
+                        <p>Clean Glassmorphism web portfolio with dual dynamic glowing cursor, particle physics canvas, micro-animations, and full responsive design.</p>
                         <div class="project-meta">
-                            <span><i class="fas fa-paint-brush"></i> Glassmorphism UI</span>
-                            <span><i class="fas fa-magic"></i> Custom Animations</span>
+                            <span><i class="fas fa-paint-brush"></i> Glassmorphism</span>
+                            <span><i class="fas fa-mobile-alt"></i> Responsive</span>
                         </div>
                         <div class="project-links">
-                            <a href="https://github.com/Farisifakhri" class="btn-small github" target="_blank">
+                            <a href="https://github.com/Farisifakhri" class="btn-small github" target="_blank" rel="noopener noreferrer">
                                 <i class="fab fa-github"></i> GitHub
                             </a>
                         </div>
@@ -331,11 +299,9 @@
                 </div>
             </section>
 
-            <!-- LEADERSHIP -->
             <section id="leadership">
                 <h2 class="section-title">Leadership &amp; Organizations</h2>
 
-                <!-- LDK Syahid -->
                 <div class="org-block hidden-bottom">
                     <div class="org-header">
                         <div class="org-icon"><i class="fas fa-laptop-code"></i></div>
@@ -348,9 +314,9 @@
                         <div class="timeline-item hidden-left">
                             <div class="timeline-dot"></div>
                             <div class="glass-card">
-                                <h3>Administrative Member — Bureau of Secretariat (Kestari)</h3>
+                                <h3>Superadmin &amp; Web Developer — Bureau of Secretariat</h3>
                                 <span class="org">February 2026 – Present</span>
-                                <p>Supervise and standardize administrative workflows, official documentation, and archiving systems for all faculty-level branches across the university. Serving as <strong>Superadmin &amp; Web Developer</strong> for the university portal (ldksyah.id). Leading the <strong>UI/UX Modernization Project</strong> — redesigning the interface and implementing new features to enhance digital information accessibility.</p>
+                                <p>Standardize archiving workflows and lead the <strong>UI/UX Modernization Project</strong> of ldksyah.id to deliver seamless digital access.</p>
                             </div>
                         </div>
                         <div class="timeline-item hidden-left">
@@ -358,203 +324,106 @@
                             <div class="glass-card">
                                 <h3>Head of Syiar and Keilmuan Division</h3>
                                 <span class="org">January 2025 – December 2025</span>
-                                <p>Led a team of <strong>8 members</strong> in designing, planning, and executing all division programs. Served as main PIC for <em>Syahid Fair 2025</em> — the largest festival at the Faculty of Science and Technology with <strong>100+ participants</strong>. Led the Website Redevelopment Project (flowchart to implementation). Initiated "Syahid Carrier" career dev program and managed "Mind &amp; Ink" and "Diskei" intellectual programs. Served as moderator for scientific and Islamic discussion forums.</p>
-                                <div class="experience-metrics">
-                                    <span><i class="fas fa-check-circle"></i> 8-Member Team Lead</span>
-                                    <span><i class="fas fa-check-circle"></i> Syahid Fair 2025 PIC</span>
-                                    <span><i class="fas fa-check-circle"></i> Website Redevelopment Lead</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="timeline-item hidden-left">
-                            <div class="timeline-dot"></div>
-                            <div class="glass-card">
-                                <h3>Division Secretary — HRD Division</h3>
-                                <span class="org">January 2024 – December 2024</span>
-                                <p>Managed all administrative and documentation tasks for the HRD Division. Maintained and updated a database of <strong>40 faculty-level Islamic organizations (LDKS FST)</strong>. Authored the comprehensive year-end accountability report (LPJ) archiving all activities and achievements.</p>
-                                <div class="experience-metrics">
-                                    <span><i class="fas fa-check-circle"></i> 40-Org Database Maintained</span>
-                                    <span><i class="fas fa-check-circle"></i> LPJ Report Author</span>
-                                </div>
+                                <p>Led an 8-member team, organized <em>Syahid Fair</em> with 100+ participants, launched "Syahid Carrier" workshop series, and facilitated scientific forums.</p>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- HIMTI -->
-                <div class="org-block hidden-bottom">
-                    <div class="org-header">
-                        <div class="org-icon"><i class="fas fa-microchip"></i></div>
-                        <div>
-                            <h3>HIMTI — Himpunan Mahasiswa Teknik Informatika</h3>
-                            <span class="org-sub">UIN Syarif Hidayatullah Jakarta</span>
-                        </div>
-                    </div>
-                    <div class="grid-layout">
-                        <div class="glass-card leader-card hidden-right">
-                            <div class="leader-icon"><i class="fas fa-star"></i></div>
-                            <h3>Head of Department</h3>
-                            <span class="org">June 2025 – Present</span>
-                            <p>Directing a department focused on students' religious proficiency and soft skills through 5 major programs: <strong>DTQ, ROTI, I-TALK, Dev-Up, RAR</strong>. Successfully mapped Quranic reading proficiency of <strong>96%</strong> of target students (KPI: 80%). Achieved <strong>1,200 avg views/content</strong> on ROTI (target: 150). Spearheaded creation of a comprehensive Arabic syllabus for the RAR program. Led the Dev-Up character-building program ensuring 100% readiness before execution.</p>
-                        </div>
-                        <div class="glass-card leader-card hidden-right">
-                            <div class="leader-icon"><i class="fas fa-users"></i></div>
-                            <h3>Member — Social Community Division</h3>
-                            <span class="org">March 2024 – June 2025</span>
-                            <p>Participated in all phases of division social programs from planning to post-event evaluation. Contributed to "HIMTI Peduli" and "MELATI" — community outreach programs for improving educational quality and social welfare assistance.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Prisma Al-Makmur -->
-                <div class="org-block hidden-bottom">
-                    <div class="org-header">
-                        <div class="org-icon"><i class="fas fa-sitemap"></i></div>
-                        <div>
-                            <h3>Prisma Al-Makmur</h3>
-                            <span class="org-sub">Community Organization</span>
-                        </div>
-                    </div>
-                    <div class="grid-layout">
-                        <div class="glass-card leader-card hidden-right">
-                            <div class="leader-icon"><i class="fas fa-pen-nib"></i></div>
-                            <h3>Secretary General</h3>
-                            <span class="org">January 2024 – Present</span>
-                            <p>Manage all administrative and operational activities for an organization with <strong>40 active members</strong>. Digitized the archiving system achieving an <strong>80% improvement</strong> in document retrieval efficiency. Designed and implemented new SOPs for the secretariat. Coordinated Prisma Cup 2025 as Event Division Coordinator — multi-sport tournament with 200+ participants.</p>
-                        </div>
-                        <div class="glass-card leader-card hidden-right">
-                            <div class="leader-icon"><i class="fas fa-handshake"></i></div>
-                            <h3>Member — Human Resources Development</h3>
-                            <span class="org">January 2021 – December 2024</span>
-                            <p>Actively participated in new member recruitment, successfully onboarding <strong>15 new members</strong> from 2022–2024. Assisted in designing and executing <strong>3 soft skills development training programs</strong> for all members.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Komunitas Musala FST -->
-                <div class="org-block hidden-bottom">
-                    <div class="org-header">
-                        <div class="org-icon"><i class="fas fa-mosque"></i></div>
-                        <div>
-                            <h3>Komunitas Musala FST</h3>
-                            <span class="org-sub">Faculty of Science and Technology Mosque Community | UIN Jakarta</span>
-                        </div>
-                    </div>
+                <div class="grid-layout">
                     <div class="glass-card leader-card hidden-right">
-                        <div class="leader-icon"><i class="fas fa-crown"></i></div>
+                        <div class="leader-icon"><i class="fas fa-microchip"></i></div>
+                        <h3>Head of Department (PKPI)</h3>
+                        <span class="org">HIMTI UIN Jakarta | June 2025 – Present</span>
+                        <p>Directing programs focused on students' soft skills and religious competency (DTQ, ROTI, I-TALK, Dev-Up), mapping 96% target student reading proficiency.</p>
+                    </div>
+
+                    <div class="glass-card leader-card hidden-right">
+                        <div class="leader-icon"><i class="fas fa-sitemap"></i></div>
+                        <h3>Secretary General</h3>
+                        <span class="org">Prisma Al-Makmur | January 2024 – Present</span>
+                        <p>Lead administrative and operational procedures for 40+ active members, digitizing archiving and boosting operational efficiency by 80%.</p>
+                    </div>
+
+                    <div class="glass-card leader-card hidden-right">
+                        <div class="leader-icon"><i class="fas fa-mosque"></i></div>
                         <h3>Chairman &amp; Founder</h3>
-                        <span class="org">August 2025 – Present</span>
-                        <p><strong>Established the first faculty-level mosque community</strong>, authoring the constitution (AD/ART) and standardizing the Al-Quran reading test for new students. Spearheaded the renovation of the new Faculty Musala (1st Floor) — managing planning, logistics, and execution. Successfully coordinated the official inauguration in liaison with faculty leadership.</p>
+                        <span class="org">Komunitas Musala FST | August 2025 – Present</span>
+                        <p>Founded the first faculty mosque community, authored AD/ART, and coordinated the complete renovation and inauguration of the new 1st floor prayer hall.</p>
                     </div>
                 </div>
 
             </section>
 
-            <!-- TECH SKILLS -->
             <section id="skills" class="hidden-bottom">
-                <h2 class="section-title">Skills</h2>
+                <h2 class="section-title">Technical &amp; Professional Skills</h2>
                 <div class="grid-layout">
                     <div class="glass-card">
-                        <h4 class="skill-section-title"><i class="fas fa-terminal"></i> Technical Skills</h4>
+                        <h4 class="skill-section-title"><i class="fas fa-terminal"></i> Technical Stack</h4>
                         <div class="skill-group">
-                            <h4>Programming Languages</h4>
+                            <h4>Languages</h4>
                             <div class="tags">
                                 <span>Python</span>
                                 <span>Java</span>
+                                <span>PHP</span>
                                 <span>SQL</span>
+                                <span>JavaScript</span>
                                 <span>C++</span>
                             </div>
                         </div>
                         <div class="skill-group">
-                            <h4>Web Development</h4>
+                            <h4>Web &amp; Tools</h4>
                             <div class="tags">
-                                <span>HTML5</span>
-                                <span>CSS3</span>
-                                <span>JavaScript</span>
                                 <span>Laravel</span>
-                                <span>PHP</span>
-                            </div>
-                        </div>
-                        <div class="skill-group">
-                            <h4>Database &amp; Tools</h4>
-                            <div class="tags">
+                                <span>HTML5 / CSS3</span>
                                 <span>MySQL</span>
-                                <span>Database Management</span>
-                                <span>Microsoft Office Suite</span>
-                                <span>SLiMS</span>
-                                <span>SISKOPATUH</span>
-                                <span>Git</span>
-                                <span>GitHub</span>
-                                <span>Figma</span>
-                            </div>
-                        </div>
-                        <div class="skill-group">
-                            <h4>Embedded &amp; Research</h4>
-                            <div class="tags">
-                                <span>ESP32 Microcontroller</span>
-                                <span>IoT Basics</span>
-                                <span>Systematic Literature Review</span>
+                                <span>Git &amp; GitHub</span>
+                                <span>Canva</span>
                             </div>
                         </div>
                     </div>
+
                     <div class="glass-card">
-                        <h4 class="skill-section-title"><i class="fas fa-briefcase"></i> Professional Skills</h4>
+                        <h4 class="skill-section-title"><i class="fas fa-briefcase"></i> Competencies &amp; Languages</h4>
                         <div class="skill-group">
-                            <h4>Administrative</h4>
+                            <h4>Professional</h4>
                             <div class="tags">
-                                <span>Data Management &amp; Entry</span>
-                                <span>Document Verification</span>
-                                <span>Regulatory Compliance</span>
-                                <span>Administrative Support</span>
-                                <span>Scheduling</span>
-                                <span>Client Relations</span>
-                            </div>
-                        </div>
-                        <div class="skill-group">
-                            <h4>Leadership &amp; Management</h4>
-                            <div class="tags">
+                                <span>Sports Officiating (Futsal)</span>
+                                <span>Halal Assurance (SJPH)</span>
                                 <span>Project Management</span>
-                                <span>Event Management</span>
-                                <span>Team Leadership</span>
                                 <span>Public Speaking</span>
-                                <span>Strategic Communication</span>
-                                <span>Problem-Solving</span>
+                                <span>Document Archiving</span>
                             </div>
                         </div>
                         <div class="skill-group">
                             <h4>Languages</h4>
                             <div class="tags">
-                                <span>Indonesian — Native</span>
-                                <span>English — Professional</span>
-                                <span>Turkish — Elementary</span>
+                                <span>Indonesian (Native)</span>
+                                <span>English (Professional)</span>
+                                <span>Arabic (Intermediate)</span>
+                                <span>Turkish (Elementary)</span>
                             </div>
                         </div>
                     </div>
                 </div>
             </section>
 
-            <!-- CERTIFICATIONS & HONORS -->
             <section id="certifications" class="hidden-bottom">
-                <h2 class="section-title">Certifications &amp; Honors</h2>
+                <h2 class="section-title">Honors &amp; Certifications</h2>
                 <div class="grid-layout">
                     <div class="glass-card">
-                        <h3 style="margin-bottom:1.5rem">Certifications</h3>
+                        <h3 class="card-subheading">Certifications</h3>
                         <ul class="check-list">
-                            <li>Futsal Referee Level 2 Licensed</li>
-                            <li>Red Hat System Administration I (RH124-RHA) — Ver. 9.3</li>
-                            <li>Red Hat System Administration II (RH134-RHA)</li>
-                            <li>CCNA: Introduction to Networks</li>
-                            <li>CCNA: Switching, Routing, and Wireless Essentials</li>
-                            <li>SQL Completed Class Certification</li>
-                            <li>Data Visualization Course</li>
-                            <li>Computer Hardware Basic Course</li>
-                            <li>Oracle Java Fundamental Course</li>
-                            <li>Data Science Course Certified</li>
-                            <li>Python Language Programming Basic Certified</li>
+                            <li>Futsal Referee Level 2 Licensed (Asprov Banten)</li>
+                            <li>Pendamping Proses Produk Halal (BPJPH Certified)</li>
+                            <li>Red Hat System Administration I &amp; II (RH124 &amp; RH134)</li>
+                            <li>CCNA: Introduction to Networks &amp; Switching Essentials</li>
+                            <li>Oracle Java Fundamental Certification</li>
+                            <li>Python &amp; SQL Completed Class Certification</li>
                         </ul>
                     </div>
                     <div class="glass-card">
-                        <h3 style="margin-bottom:1.5rem">Honors &amp; Awards</h3>
+                        <h3 class="card-subheading">Honors &amp; Awards</h3>
                         <div class="honor-badge">
                             <i class="fas fa-quran"></i>
                             <div>
@@ -566,71 +435,52 @@
                             <i class="fas fa-medal"></i>
                             <div>
                                 <strong>Bronze Medalist — Physics (Pra-KSM)</strong>
-                                <small>Pre-Madrasah Science Competition, Banten Province Level (2022)</small>
+                                <small>Pre-Madrasah Science Competition, Banten Province</small>
                             </div>
                         </div>
                         <div class="honor-badge">
                             <i class="fas fa-award"></i>
                             <div>
-                                <strong>2nd Honorable Mention — Integrated Physics (KSM)</strong>
-                                <small>Madrasah Science Competition, Tangerang City Level</small>
-                            </div>
-                        </div>
-                        <div class="honor-badge">
-                            <i class="fas fa-award"></i>
-                            <div>
-                                <strong>3rd Honorable Mention — Integrated Physics (KSM)</strong>
-                                <small>Madrasah Science Competition, Tangerang City Level</small>
-                            </div>
-                        </div>
-                        <div class="honor-badge">
-                            <i class="fas fa-microphone"></i>
-                            <div>
-                                <strong>Invited Quran Reciter — International Seminar</strong>
-                                <small>Maxy Academy — Performed Tilawah at the opening ceremony</small>
+                                <strong>Honorable Mention — Integrated Physics</strong>
+                                <small>Madrasah Science Competition (KSM Tangerang)</small>
                             </div>
                         </div>
                     </div>
                 </div>
             </section>
 
-            <!-- HOBBIES -->
             <section id="hobbies" class="hidden-bottom">
-                <h2 class="section-title">Beyond the Code</h2>
+                <h2 class="section-title">Beyond The Code</h2>
                 <div class="hobby-wrapper">
-                    <div class="hobby-item"><i class="fas fa-plane"></i><span>Aviation &amp; Airline Manager</span></div>
-                    <div class="hobby-item"><i class="fas fa-train"></i><span>Railway Enthusiast</span></div>
-                    <div class="hobby-item"><i class="fas fa-futbol"></i><span>Galatasaray Fan</span></div>
-                    <div class="hobby-item"><i class="fas fa-film"></i><span>Cinephile (Letterboxd)</span></div>
-                    <div class="hobby-item"><i class="fas fa-book-open"></i><span>Tere Liye Reader</span></div>
-                    <div class="hobby-item"><i class="fas fa-tv"></i><span>Anime (MyAnimeList)</span></div>
-                    <div class="hobby-item"><i class="fas fa-quran"></i><span>Qur'an Memorization</span></div>
-                    <div class="hobby-item"><i class="fas fa-atom"></i><span>Physics Enthusiast</span></div>
+                    <div class="hobby-item"><i class="fas fa-plane"></i><span>Aviation</span></div>
+                    <div class="hobby-item"><i class="fas fa-train"></i><span>Railways</span></div>
+                    <div class="hobby-item"><i class="fas fa-futbol"></i><span>Galatasaray</span></div>
+                    <div class="hobby-item"><i class="fas fa-book-open"></i><span>Tere Liye</span></div>
+                    <div class="hobby-item"><i class="fas fa-tv"></i><span>Anime</span></div>
+                    <div class="hobby-item"><i class="fas fa-quran"></i><span>Tahfidz</span></div>
                 </div>
             </section>
 
         </div>
     </main>
 
-    <!-- FOOTER / CONTACT -->
     <footer id="contact">
         <div class="container">
             <div class="footer-content">
                 <h3>Let's Build Something <span class="gradient-text">Together</span></h3>
-                <p>Open to web development collaborations, tech projects, internships, or a good conversation about futsal, aviation, or anime.</p>
+                <p>Open to web development projects, AI / sports motion tracking collaborations, or futsal officiating.</p>
                 <div class="contact-info">
-                    <span><i class="fas fa-map-marker-alt"></i> Tangerang, Banten 15660</span>
-                    <span><i class="fas fa-phone"></i> (+62) 813-1720-9305</span>
+                    <span><i class="fas fa-map-marker-alt"></i> Tangerang, Banten</span>
                     <span><i class="fas fa-envelope"></i> mu.fakhrialfarisi@gmail.com</span>
                 </div>
                 <div class="footer-socials">
-                    <a href="https://www.linkedin.com/in/muhammad-fakhri-alfarisi-319904374/" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                    <a href="https://github.com/Farisifakhri" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
-                    <a href="https://instagram.com/farisifakhri" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.linkedin.com/in/muhammad-fakhri-alfarisi-319904374/" target="_blank" rel="noopener noreferrer" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://github.com/Farisifakhri" target="_blank" rel="noopener noreferrer" title="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://instagram.com/farisi_fakhri26" target="_blank" rel="noopener noreferrer" title="Instagram"><i class="fab fa-instagram"></i></a>
                     <a href="mailto:mu.fakhrialfarisi@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
                 </div>
                 <div class="footer-bottom">
-                    <p>Crafted with <i class="fas fa-heart"></i> by Muhammad Fakhri Alfarisi · 2025</p>
+                    <p>© 2026 Muhammad Fakhri Alfarisi. All rights reserved.</p>
                 </div>
             </div>
         </div>
