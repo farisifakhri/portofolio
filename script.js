@@ -1,240 +1,204 @@
-// ===== CUSTOM CURSOR FOLLOWER =====
-const cursor = document.querySelector('.cursor-glow');
-const cursorDot = document.querySelector('.cursor-dot');
+/**
+ * Muhammad Fakhri Alfarisi — Portfolio Interactivity
+ * Handcrafted Vanilla JavaScript (Fast, Zero Dependencies)
+ */
 
-let mouseX = 0, mouseY = 0;
-let dotX = 0, dotY = 0;
+document.addEventListener('DOMContentLoaded', () => {
+    // ===== 1. SCROLL PROGRESS BAR =====
+    const progressBar = document.getElementById('scroll-progress');
+    const updateScrollProgress = () => {
+        if (!progressBar) return;
+        const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        if (height > 0) {
+            const scrolled = (winScroll / height) * 100;
+            progressBar.style.width = `${scrolled}%`;
+        }
+    };
+    window.addEventListener('scroll', updateScrollProgress, { passive: true });
 
-if (cursor && cursorDot) {
-    document.addEventListener('mousemove', (e) => {
-        mouseX = e.clientX;
-        mouseY = e.clientY;
-        cursorDot.style.left = e.clientX + 'px';
-        cursorDot.style.top = e.clientY + 'px';
-    });
+    // ===== 2. MOBILE MENU DRAWER =====
+    const menuToggle = document.getElementById('menu-toggle');
+    const navMenu = document.getElementById('nav-menu');
 
-    function animateCursor() {
-        dotX += (mouseX - dotX) * 0.1;
-        dotY += (mouseY - dotY) * 0.1;
-        cursor.style.left = dotX + 'px';
-        cursor.style.top = dotY + 'px';
-        requestAnimationFrame(animateCursor);
+    if (menuToggle && navMenu) {
+        menuToggle.addEventListener('click', () => {
+            const isOpen = navMenu.classList.toggle('mobile-open');
+            menuToggle.classList.toggle('active', isOpen);
+            menuToggle.setAttribute('aria-expanded', isOpen);
+        });
+
+        // Close on link click
+        navMenu.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('mobile-open');
+                menuToggle.classList.remove('active');
+                menuToggle.setAttribute('aria-expanded', 'false');
+            });
+        });
+
+        // Close on outside click
+        document.addEventListener('click', (e) => {
+            if (!navMenu.contains(e.target) && !menuToggle.contains(e.target) && navMenu.classList.contains('mobile-open')) {
+                navMenu.classList.remove('mobile-open');
+                menuToggle.classList.remove('active');
+                menuToggle.setAttribute('aria-expanded', 'false');
+            }
+        });
     }
-    animateCursor();
 
-    document.addEventListener('mouseleave', () => {
-        cursor.style.opacity = '0';
-        cursorDot.style.opacity = '0';
-    });
+    // ===== 3. SCROLLSPY / ACTIVE NAV LINK =====
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-menu .nav-link');
 
-    document.addEventListener('mouseenter', () => {
-        cursor.style.opacity = '1';
-        cursorDot.style.opacity = '1';
-    });
-}
+    const updateActiveNav = () => {
+        const scrollPosition = window.scrollY + 120;
 
-// ===== MOBILE NAVBAR TOGGLE =====
-const mobileToggle = document.getElementById('mobile-toggle');
-const navLinks = document.getElementById('nav-links');
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            const sectionHeight = section.offsetHeight;
+            const sectionId = section.getAttribute('id');
 
-if (mobileToggle && navLinks) {
-    mobileToggle.addEventListener('click', () => {
-        mobileToggle.classList.toggle('active');
-        navLinks.classList.toggle('mobile-active');
-    });
+            if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                navLinks.forEach(link => {
+                    link.classList.toggle('active', link.getAttribute('href') === `#${sectionId}`);
+                });
+            }
+        });
+    };
 
-    // Auto close saat salah satu link diklik
-    document.querySelectorAll('.nav-links a').forEach(link => {
-        link.addEventListener('click', () => {
-            mobileToggle.classList.remove('active');
-            navLinks.classList.remove('mobile-active');
+    window.addEventListener('scroll', updateActiveNav, { passive: true });
+    updateActiveNav();
+
+    // ===== 4. STAT NUMBER COUNTER ANIMATION =====
+    const statElements = document.querySelectorAll('.stat-number[data-target]');
+    let statsAnimated = false;
+
+    const animateStats = () => {
+        if (statsAnimated) return;
+        statsAnimated = true;
+
+        statElements.forEach(stat => {
+            const target = parseFloat(stat.getAttribute('data-target'));
+            const isDecimal = stat.getAttribute('data-decimal') === 'true';
+            const suffix = stat.getAttribute('data-suffix') || '';
+            const duration = 1400;
+            const startTime = performance.now();
+
+            const updateCounter = (currentTime) => {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                
+                // Ease-out cubic function
+                const easeOut = 1 - Math.pow(1 - progress, 3);
+                const currentVal = target * easeOut;
+
+                if (isDecimal) {
+                    stat.textContent = currentVal.toFixed(1) + suffix;
+                } else {
+                    stat.textContent = Math.floor(currentVal) + suffix;
+                }
+
+                if (progress < 1) {
+                    requestAnimationFrame(updateCounter);
+                } else {
+                    stat.textContent = isDecimal ? target.toFixed(1) + suffix : target + suffix;
+                }
+            };
+
+            requestAnimationFrame(updateCounter);
+        });
+    };
+
+    const bentoSection = document.querySelector('.bento-section');
+    if (bentoSection) {
+        const bentoObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateStats();
+                    bentoObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.2 });
+
+        bentoObserver.observe(bentoSection);
+    }
+
+    // ===== 5. ONE-CLICK COPY EMAIL WITH TOAST =====
+    const toast = document.getElementById('toast');
+    let toastTimeout;
+
+    const showToast = (message) => {
+        if (!toast) return;
+        toast.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+            toast.classList.remove('show');
+        }, 3000);
+    };
+
+    document.querySelectorAll('.copy-email-btn').forEach(button => {
+        button.addEventListener('click', async () => {
+            const email = button.getAttribute('data-email') || 'mu.fakhrialfarisi@gmail.com';
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(email);
+                } else {
+                    // Fallback for older browsers
+                    const textarea = document.createElement('textarea');
+                    textarea.value = email;
+                    textarea.style.position = 'fixed';
+                    textarea.style.opacity = '0';
+                    document.body.appendChild(textarea);
+                    textarea.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(textarea);
+                }
+
+                showToast('Email copied to clipboard!');
+                
+                // Visual feedback on button
+                const label = button.querySelector('.copy-label');
+                const icon = button.querySelector('i');
+                if (label) label.textContent = 'Copied!';
+                if (icon) icon.className = 'fas fa-check';
+
+                setTimeout(() => {
+                    if (label) label.textContent = 'Copy Email';
+                    if (icon) icon.className = 'fas fa-copy';
+                }, 2000);
+            } catch (err) {
+                showToast('Failed to copy email.');
+            }
         });
     });
-}
 
-// ===== SCROLL PROGRESS INDICATOR =====
-window.addEventListener('scroll', () => {
-    const scrollIndicator = document.querySelector('.scroll-indicator');
-    if (scrollIndicator) {
-        const winScroll = document.documentElement.scrollTop;
-        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-        const scrolled = (winScroll / height) * 100;
-        scrollIndicator.style.width = scrolled + '%';
-    }
-});
+    // ===== 6. INTERSECTION OBSERVER FOR NATURAL CARD REVEALS =====
+    const cardsToAnimate = document.querySelectorAll(
+        '.bento-card, .timeline-card, .project-card, .leader-card, .matrix-card, .honor-card, .cert-item, .passion-card'
+    );
 
-// ===== INTERSECTION OBSERVER FOR SCROLL REVEAL =====
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('show');
-        }
+    cardsToAnimate.forEach(card => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(16px)';
+        card.style.transition = 'opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)';
     });
-}, {
-    threshold: 0.08,
-    rootMargin: '0px 0px -40px 0px'
-});
 
-document.querySelectorAll('.hidden-left, .hidden-right, .hidden-bottom').forEach((el) => {
-    observer.observe(el);
-});
-
-// ===== STAT COUNTER ANIMATION =====
-const statNumbers = document.querySelectorAll('.stat-number');
-
-const animateStats = () => {
-    statNumbers.forEach(stat => {
-        const isDecimal = stat.getAttribute('data-type') === 'decimal';
-        const target = parseFloat(stat.getAttribute('data-target'));
-        const suffix = stat.getAttribute('data-suffix') || '';
-        
-        let start = 0;
-        const duration = 1500;
-        const stepTime = 30;
-        const steps = duration / stepTime;
-        const increment = target / steps;
-
-        const timer = setInterval(() => {
-            start += increment;
-            if (start >= target) {
-                stat.textContent = isDecimal ? target.toFixed(1) : Math.floor(target) + suffix;
-                clearInterval(timer);
-            } else {
-                stat.textContent = isDecimal ? start.toFixed(1) : Math.floor(start) + suffix;
-            }
-        }, stepTime);
-    });
-};
-
-const statsSection = document.querySelector('#stats');
-if (statsSection) {
-    const statsObserver = new IntersectionObserver((entries) => {
+    const revealObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
-                animateStats();
-                statsObserver.unobserve(entry.target);
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+                revealObserver.unobserve(entry.target);
             }
         });
-    }, { threshold: 0.3 });
-
-    statsObserver.observe(statsSection);
-}
-
-// ===== PARTICLE TRAIL EFFECT =====
-const canvas = document.getElementById('particle-canvas');
-if (canvas) {
-    const ctx = canvas.getContext('2d');
-    let particles = [];
-
-    const resizeCanvas = () => {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-    };
-    resizeCanvas();
-    window.addEventListener('resize', resizeCanvas);
-
-    class Particle {
-        constructor(x, y) {
-            this.x = x;
-            this.y = y;
-            this.vx = (Math.random() - 0.5) * 2;
-            this.vy = (Math.random() - 0.5) * 2;
-            this.alpha = 0.7;
-            this.size = Math.random() * 2 + 1;
-            const colors = ['139, 92, 246', '59, 130, 246', '236, 72, 153'];
-            this.color = colors[Math.floor(Math.random() * colors.length)];
-        }
-
-        update() {
-            this.x += this.vx;
-            this.y += this.vy;
-            this.alpha -= 0.015;
-        }
-
-        draw(context) {
-            context.fillStyle = `rgba(${this.color}, ${this.alpha})`;
-            context.beginPath();
-            context.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-            context.fill();
-        }
-    }
-
-    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-        document.addEventListener('mousemove', (e) => {
-            particles.push(new Particle(e.clientX, e.clientY));
-        });
-    }
-
-    function animateParticles() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        particles = particles.filter(p => p.alpha > 0);
-        particles.forEach(p => {
-            p.update();
-            p.draw(ctx);
-        });
-        requestAnimationFrame(animateParticles);
-    }
-    animateParticles();
-}
-
-// ===== TYPING EFFECT =====
-const textArray = ["Officiating Rules.", "Building Web Solutions.", "Analyzing Motion Data.", "Creating Real Impact."];
-let textIndex = 0;
-let charIndex = 0;
-let isDeleting = false;
-const typingElement = document.querySelector('.typing-text');
-
-function typeEffect() {
-    if (!typingElement) return;
-    const currentText = textArray[textIndex];
-    
-    if (isDeleting) {
-        typingElement.textContent = currentText.substring(0, charIndex - 1);
-        charIndex--;
-    } else {
-        typingElement.textContent = currentText.substring(0, charIndex + 1);
-        charIndex++;
-    }
-
-    let typeSpeed = isDeleting ? 40 : 80;
-
-    if (!isDeleting && charIndex === currentText.length) {
-        typeSpeed = 2000;
-        isDeleting = true;
-    } else if (isDeleting && charIndex === 0) {
-        isDeleting = false;
-        textIndex = (textIndex + 1) % textArray.length;
-        typeSpeed = 350;
-    }
-
-    setTimeout(typeEffect, typeSpeed);
-}
-
-if (typingElement) {
-    setTimeout(typeEffect, 800);
-}
-
-// ===== 3D CARD TILT EFFECT (Hanya Desktop) =====
-if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    document.querySelectorAll('.glass-card').forEach(card => {
-        card.addEventListener('mousemove', (e) => {
-            const rect = card.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            const centerX = rect.width / 2;
-            const centerY = rect.height / 2;
-            const rotateX = (y - centerY) / centerY * -3;
-            const rotateY = (x - centerX) / centerX * 3;
-            card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
-        });
-        
-        card.addEventListener('mouseleave', () => {
-            card.style.transform = '';
-        });
+    }, {
+        threshold: 0.05,
+        rootMargin: '0px 0px -20px 0px'
     });
-}
 
-// ===== PAGE LOAD =====
-window.addEventListener('load', () => {
-    document.body.style.opacity = '1';
+    cardsToAnimate.forEach(card => {
+        revealObserver.observe(card);
+    });
 });
