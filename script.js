@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     window.addEventListener('scroll', updateScrollProgress, { passive: true });
 
-    // ===== 2. MOBILE MENU DRAWER =====
+    // ===== 2. MOBILE MENU TOGGLE =====
     const menuToggle = document.getElementById('menu-toggle');
     const navMenu = document.getElementById('nav-menu');
 
@@ -25,7 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
         menuToggle.addEventListener('click', () => {
             const isOpen = navMenu.classList.toggle('mobile-open');
             menuToggle.classList.toggle('active', isOpen);
-            menuToggle.setAttribute('aria-expanded', isOpen);
+            menuToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
         });
 
         // Close on link click
@@ -37,7 +37,7 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
 
-        // Close on outside click
+        // Close on click outside
         document.addEventListener('click', (e) => {
             if (!navMenu.contains(e.target) && !menuToggle.contains(e.target) && navMenu.classList.contains('mobile-open')) {
                 navMenu.classList.remove('mobile-open');
@@ -47,12 +47,12 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // ===== 3. SCROLLSPY / ACTIVE NAV LINK =====
+    // ===== 3. SCROLLSPY / ACTIVE NAV HIGHLIGHT =====
     const sections = document.querySelectorAll('section[id]');
     const navLinks = document.querySelectorAll('.nav-menu .nav-link');
 
     const updateActiveNav = () => {
-        const scrollPosition = window.scrollY + 120;
+        const scrollPosition = window.scrollY + 140;
 
         sections.forEach(section => {
             const sectionTop = section.offsetTop;
@@ -61,7 +61,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
                 navLinks.forEach(link => {
-                    link.classList.toggle('active', link.getAttribute('href') === `#${sectionId}`);
+                    const isMatch = link.getAttribute('href') === `#${sectionId}`;
+                    link.classList.toggle('active', isMatch);
                 });
             }
         });
@@ -70,7 +71,7 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('scroll', updateActiveNav, { passive: true });
     updateActiveNav();
 
-    // ===== 4. STAT NUMBER COUNTER ANIMATION =====
+    // ===== 4. NUMBER COUNTER ANIMATION =====
     const statElements = document.querySelectorAll('.stat-number[data-target]');
     let statsAnimated = false;
 
@@ -82,14 +83,12 @@ document.addEventListener('DOMContentLoaded', () => {
             const target = parseFloat(stat.getAttribute('data-target'));
             const isDecimal = stat.getAttribute('data-decimal') === 'true';
             const suffix = stat.getAttribute('data-suffix') || '';
-            const duration = 1400;
+            const duration = 1200;
             const startTime = performance.now();
 
             const updateCounter = (currentTime) => {
                 const elapsed = currentTime - startTime;
                 const progress = Math.min(elapsed / duration, 1);
-                
-                // Ease-out cubic function
                 const easeOut = 1 - Math.pow(1 - progress, 3);
                 const currentVal = target * easeOut;
 
@@ -119,12 +118,12 @@ document.addEventListener('DOMContentLoaded', () => {
                     bentoObserver.unobserve(entry.target);
                 }
             });
-        }, { threshold: 0.2 });
+        }, { threshold: 0.15 });
 
         bentoObserver.observe(bentoSection);
     }
 
-    // ===== 5. ONE-CLICK COPY EMAIL WITH TOAST =====
+    // ===== 5. ONE-CLICK EMAIL COPY WITH TOAST =====
     const toast = document.getElementById('toast');
     let toastTimeout;
 
@@ -145,7 +144,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (navigator.clipboard && navigator.clipboard.writeText) {
                     await navigator.clipboard.writeText(email);
                 } else {
-                    // Fallback for older browsers
                     const textarea = document.createElement('textarea');
                     textarea.value = email;
                     textarea.style.position = 'fixed';
@@ -156,9 +154,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     document.body.removeChild(textarea);
                 }
 
-                showToast('Email copied to clipboard!');
+                showToast('Email berhasil disalin ke clipboard!');
                 
-                // Visual feedback on button
                 const label = button.querySelector('.copy-label');
                 const icon = button.querySelector('i');
                 if (label) label.textContent = 'Copied!';
@@ -169,36 +166,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     if (icon) icon.className = 'fas fa-copy';
                 }, 2000);
             } catch (err) {
-                showToast('Failed to copy email.');
+                showToast('Gagal menyalin email.');
             }
         });
-    });
-
-    // ===== 6. INTERSECTION OBSERVER FOR NATURAL CARD REVEALS =====
-    const cardsToAnimate = document.querySelectorAll(
-        '.bento-card, .timeline-card, .project-card, .leader-card, .matrix-card, .honor-card, .cert-item, .passion-card'
-    );
-
-    cardsToAnimate.forEach(card => {
-        card.style.opacity = '0';
-        card.style.transform = 'translateY(16px)';
-        card.style.transition = 'opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)';
-    });
-
-    const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.style.opacity = '1';
-                entry.target.style.transform = 'translateY(0)';
-                revealObserver.unobserve(entry.target);
-            }
-        });
-    }, {
-        threshold: 0.05,
-        rootMargin: '0px 0px -20px 0px'
-    });
-
-    cardsToAnimate.forEach(card => {
-        revealObserver.observe(card);
     });
 });
