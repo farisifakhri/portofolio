@@ -1,0 +1,105 @@
+/* ==========================================================================
+   RESPONSIVE RULES
+   ========================================================================== */
+
+@media (max-width: 900px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  .portrait-figure {
+    max-width: 320px;
+  }
+
+  .facts-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .fact-cell:nth-child(2n) {
+    border-right: none;
+  }
+
+  .fact-cell:nth-child(-n+2) {
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .ledger-row {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+
+  .projects-two-col,
+  .skills-grid,
+  .honors-grid,
+  .leadership-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .case-specs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .interests-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 680px) {
+  .section {
+    padding-block: var(--space-7);
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .nav-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: var(--bg-page);
+    border-bottom: 1px solid var(--border-hairline);
+    padding: var(--space-4) var(--space-5);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.35rem;
+  }
+
+  .nav-menu.is-open {
+    display: flex;
+  }
+
+  .nav-link {
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+  }
+
+  .nav-link[aria-current="page"] {
+    border-bottom: none;
+    border-left: 3px solid var(--accent-forest);
+    background-color: var(--bg-subtle);
+  }
+
+  .nav-cta {
+    display: none;
+  }
+
+  .facts-grid,
+  .case-specs,
+  .interests-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .fact-cell {
+    border-right: none;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .fact-cell:last-child {
+    border-bottom: none;
+  }
+}

@@ -1,853 +1,441 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Muhammad Fakhri Alfarisi — Informatics Engineer &amp; Provincial Futsal Referee</title>
-    <meta name="description" content="Portfolio of Muhammad Fakhri Alfarisi: Informatics Engineering student at UIN Jakarta, Level 2 Licensed Provincial Futsal Referee, and Web Developer.">
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="style.css?v=2.2">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Muhammad Fakhri Alfarisi — Web Developer &amp; Futsal Referee</title>
+  <meta name="description" content="Portfolio of Muhammad Fakhri Alfarisi: Informatics Engineering student at UIN Jakarta, former Web Developer Intern at LPMQ RI, and Level 2 Provincial Futsal Referee.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css?v=3.0">
 </head>
 <body>
-    <!-- Subtle Ambient Glows -->
-    <div class="ambient-glow glow-top"></div>
-    <div class="ambient-glow glow-bottom"></div>
-    <div class="ambient-grid"></div>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
 
-    <!-- Scroll Progress Indicator -->
-    <div class="scroll-progress-bar" id="scroll-progress"></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="site-brand">
+        <span class="brand-name">Muhammad Fakhri Alfarisi</span>
+        <span class="brand-role">Informatics · Banten</span>
+      </a>
 
-    <!-- Floating Navigation -->
-    <header class="nav-container">
-        <nav class="navbar" id="navbar">
-            <a href="#hero" class="brand">
-                <span class="brand-monogram">MFA</span>
-                <span class="brand-name">Fakhri<span class="accent-dot">.</span></span>
-            </a>
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="site-menu"
+        >
+          <i class="fas fa-bars" aria-hidden="true"></i>
+          <span>Menu</span>
+        </button>
 
-            <ul class="nav-menu" id="nav-menu">
-                <li><a href="#about" class="nav-link">About</a></li>
-                <li><a href="#experience" class="nav-link">Experience</a></li>
-                <li><a href="#projects" class="nav-link">Projects</a></li>
-                <li><a href="#leadership" class="nav-link">Leadership</a></li>
-                <li><a href="#skills" class="nav-link">Skills</a></li>
-                <li><a href="#honors" class="nav-link">Awards</a></li>
+        <ul class="nav-menu" id="site-menu">
+          <li><a href="index.html" class="nav-link" aria-current="page">Overview</a></li>
+          <li><a href="experience.html" class="nav-link">Experience</a></li>
+          <li><a href="projects.html" class="nav-link">Projects</a></li>
+          <li><a href="leadership.html" class="nav-link">Leadership</a></li>
+        </ul>
+
+        <a href="#contact" class="nav-cta">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <!-- HERO -->
+    <section class="section section--first">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <p class="hero-eyebrow">Web Developer · Informatics Engineering · Provincial Futsal Referee</p>
+            <h1 class="hero-title">
+              Building reliable public web systems, <em>officiating with precision.</em>
+            </h1>
+            <p class="hero-lead">
+              I am <strong>Muhammad Fakhri Alfarisi</strong>, an Informatics Engineering undergraduate at UIN Syarif Hidayatullah Jakarta (GPA 3.60) and former <strong>Web Developer Intern at LPMQ RI</strong> (Ministry of Religious Affairs). Alongside full-stack development, I serve as a Level 2 Licensed Provincial Futsal Referee for Asprov PSSI Banten, a BPJPH-certified Halal Process Companion, and a Hafidz 20 Juz.
+            </p>
+
+            <div class="hero-actions">
+              <a href="projects.html" class="btn btn-primary">View Case Studies</a>
+              <a href="experience.html" class="btn btn-secondary">Career &amp; Skills</a>
+              <button
+                type="button"
+                class="btn btn-secondary copy-email-btn"
+                data-email="mu.fakhrialfarisi@gmail.com"
+              >
+                <i class="fas fa-copy" aria-hidden="true"></i>
+                <span class="copy-label">Copy Email</span>
+              </button>
+            </div>
+
+            <div class="hero-meta-strip">
+              <span>Based in Tangerang &amp; Jakarta, Indonesia</span>
+              <a href="https://github.com/Farisifakhri" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a href="https://www.linkedin.com/in/muhammad-fakhri-alfarisi-319904374/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a href="https://instagram.com/farisi_fakhri26" target="_blank" rel="noopener noreferrer">Instagram</a>
+            </div>
+          </div>
+
+          <figure class="portrait-figure">
+            <img
+              src="img/profile.JPG"
+              alt="Portrait of Muhammad Fakhri Alfarisi"
+              class="portrait-img"
+              width="320"
+              height="400"
+              loading="eager"
+            >
+            <figcaption class="portrait-caption">
+              <strong>Muhammad Fakhri Alfarisi</strong>
+              <span>UIN Jakarta '27 · LPMQ RI Intern '26 · Asprov Banten Referee</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- KEY FACTS -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="mono-label">Profile at a Glance</p>
+            <h2 class="section-heading">Academic, Engineering &amp; Field Credentials</h2>
+          </div>
+        </div>
+
+        <div class="facts-grid">
+          <div class="fact-cell">
+            <span class="fact-kicker">Internship '26</span>
+            <strong class="fact-value">LPMQ RI</strong>
+            <span class="fact-label">Web Developer Intern</span>
+            <p class="fact-note">Built an 8-role public service platform (LPMQ Tashih Hub) with React, Express, and Prisma.</p>
+          </div>
+
+          <div class="fact-cell">
+            <span class="fact-kicker">Academic</span>
+            <strong class="fact-value">3.60 / 4.00</strong>
+            <span class="fact-label">Informatics Engineering</span>
+            <p class="fact-note">UIN Syarif Hidayatullah Jakarta — Software Engineering, Databases, Networks, and ML.</p>
+          </div>
+
+          <div class="fact-cell">
+            <span class="fact-kicker">Production Web</span>
+            <strong class="fact-value">10K+</strong>
+            <span class="fact-label">Monthly Visitors (ldksyah.id)</span>
+            <p class="fact-note">Lead Developer &amp; Superadmin maintaining 99.9% uptime and role-based records.</p>
+          </div>
+
+          <div class="fact-cell">
+            <span class="fact-kicker">Officiating</span>
+            <strong class="fact-value">Level 2</strong>
+            <span class="fact-label">Provincial Futsal Referee</span>
+            <p class="fact-note">Asprov PSSI Banten licensed referee with a 90/100 committee signal evaluation score.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SELECTED EXPERIENCE -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="mono-label">Career Highlights</p>
+            <h2 class="section-heading">Recent Roles</h2>
+          </div>
+          <a href="experience.html" class="btn-inline">
+            Full experience &amp; skills <i class="fas fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="ledger-list">
+          <article class="ledger-row">
+            <div class="ledger-aside">
+              <span class="ledger-period">Aug 2026 — Nov 2026</span>
+              <strong class="ledger-org">LPMQ RI · Kemenag RI</strong>
+              <span class="ledger-location">Jakarta, Indonesia</span>
+              <span class="ledger-badge ledger-badge--primary">Web Engineering</span>
+            </div>
+            <div>
+              <h3 class="ledger-title">Web Developer Intern</h3>
+              <p class="ledger-summary">
+                Developed <strong>LPMQ Tashih Hub</strong>, the digital public service system for Lajnah Pentashihan Mushaf Al-Qur'an, covering publisher registration, physical manuscript intake, PNBP SIMPONI billing, juz-range review assignment, dummy inspection, and QR-verified digital Surat Tanda Tashih (STT) issuance.
+              </p>
+              <div class="tag-row">
+                <span class="tag-chip">React 18</span>
+                <span class="tag-chip">Node.js / Express</span>
+                <span class="tag-chip">Prisma ORM</span>
+                <span class="tag-chip">MySQL 8</span>
+                <span class="tag-chip">Playwright &amp; Vitest</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="ledger-row">
+            <div class="ledger-aside">
+              <span class="ledger-period">Feb 2026 — Present</span>
+              <strong class="ledger-org">Asprov PSSI Banten</strong>
+              <span class="ledger-location">Banten Province</span>
+              <span class="ledger-badge">Sports Officiating</span>
+            </div>
+            <div>
+              <h3 class="ledger-title">Licensed Provincial Futsal Referee (Level 2)</h3>
+              <p class="ledger-summary">
+                Officiate provincial futsal competitions under FIFA and AFC Laws of the Game, achieving a <strong>90/100</strong> provincial committee signal evaluation score and executing rapid, consistent decisions under match pressure.
+              </p>
+              <div class="tag-row">
+                <span class="tag-chip">FIFA / AFC Laws</span>
+                <span class="tag-chip">Match Management</span>
+                <span class="tag-chip">Provincial Tournaments</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="ledger-row">
+            <div class="ledger-aside">
+              <span class="ledger-period">Aug 2025 — Present</span>
+              <strong class="ledger-org">Istiqlal Halal Center</strong>
+              <span class="ledger-location">BPJPH Certified</span>
+              <span class="ledger-badge">Halal Compliance</span>
+            </div>
+            <div>
+              <h3 class="ledger-title">Halal Product Process Companion (Pendamping PPH)</h3>
+              <p class="ledger-summary">
+                Guided 20+ micro and small enterprises (MSMEs) through BPJPH self-declare halal certification by auditing production workflows, verifying ingredient traceability, and ensuring SJPH regulatory compliance.
+              </p>
+              <div class="tag-row">
+                <span class="tag-chip">SJPH Standards</span>
+                <span class="tag-chip">Document Verification</span>
+                <span class="tag-chip">MSME Mentorship</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SELECTED PROJECTS -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="mono-label">Selected Work</p>
+            <h2 class="section-heading">Featured Projects</h2>
+          </div>
+          <a href="projects.html" class="btn-inline">
+            All 4 case studies <i class="fas fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="case-studies">
+          <article class="case-card case-card--featured">
+            <div class="case-top">
+              <span class="status-tag status-tag--live">Internship Deliverable · Aug–Nov 2026</span>
+              <span class="case-meta">Full-Stack GovTech · LPMQ Kementerian Agama RI</span>
+            </div>
+            <h3 class="case-title">LPMQ Tashih Hub — Qur'an Manuscript Certification Platform</h3>
+            <p class="case-summary">
+              End-to-end digital service management platform replacing manual tracking across 8 official stages—from publisher legal-entity verification and physical A4 manuscript intake (TL.01) to SIMPONI PNBP payment verification, juz-range pentashihan team assignment, pre-press dummy rounds, and QR-signed Surat Tanda Tashih (STT) issuance.
+            </p>
+            <div class="case-specs">
+              <div class="spec-item">
+                <strong>8 RBAC Roles</strong>
+                <span>Penerbit to Kepala LPMQ &amp; Superadmin</span>
+              </div>
+              <div class="spec-item">
+                <strong>8 Service Phases</strong>
+                <span>SLA working-day calculation &amp; BAST tracking</span>
+              </div>
+              <div class="spec-item">
+                <strong>Unit + E2E Tested</strong>
+                <span>Vitest, Node test runner &amp; Playwright</span>
+              </div>
+            </div>
+            <div class="case-footer">
+              <div class="tag-row">
+                <span class="tag-chip">React 18</span>
+                <span class="tag-chip">Vite</span>
+                <span class="tag-chip">Tailwind CSS</span>
+                <span class="tag-chip">Express 4</span>
+                <span class="tag-chip">Prisma &amp; MySQL 8</span>
+              </div>
+              <a href="https://github.com/farisifakhri/lpmqtashihhub" target="_blank" rel="noopener noreferrer" class="btn-inline">
+                View Repository <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+              </a>
+            </div>
+          </article>
+
+          <div class="projects-two-col">
+            <article class="case-card">
+              <div class="case-top">
+                <span class="status-tag status-tag--live">Production</span>
+                <span class="case-meta">Laravel · PHP 8 · MySQL</span>
+              </div>
+              <h3 class="case-title">LDK Syahid Digital Portal</h3>
+              <p class="case-summary">
+                Organizational web portal serving 10,000+ monthly visitors for UKM LDK Syahid UIN Jakarta with multi-tier permissions, centralized archiving, and 99.9% uptime.
+              </p>
+              <div class="case-footer">
+                <a href="https://ldksyah.id" target="_blank" rel="noopener noreferrer" class="btn-inline">
+                  Visit ldksyah.id <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                </a>
+              </div>
+            </article>
+
+            <article class="case-card">
+              <div class="case-top">
+                <span class="status-tag">Active Research</span>
+                <span class="case-meta">Python · YOLOv8 · OpenCV</span>
+              </div>
+              <h3 class="case-title">Sports Motion &amp; Referee Analytics</h3>
+              <p class="case-summary">
+                Applying computer vision and pose estimation to futsal match footage to study referee positioning, sprint angles, and player kinematics.
+              </p>
+              <div class="case-footer">
+                <a href="https://github.com/Farisifakhri" target="_blank" rel="noopener noreferrer" class="btn-inline">
+                  GitHub Profile <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HONORS SNAPSHOT -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="mono-label">Credentials &amp; Stewardship</p>
+            <h2 class="section-heading">Honors &amp; Leadership Overview</h2>
+          </div>
+          <a href="leadership.html" class="btn-inline">
+            Leadership &amp; personal interests <i class="fas fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="honors-grid">
+          <div>
+            <h3 class="column-heading">Key Honors</h3>
+            <ul class="index-list">
+              <li class="index-item">
+                <div class="index-item-head">
+                  <strong>Hafidz 20 Juz</strong>
+                  <span class="meta">Mutqin Standard</span>
+                </div>
+                <p>Memorizer of 20 chapters of the Holy Qur'an alongside full-time engineering studies.</p>
+              </li>
+              <li class="index-item">
+                <div class="index-item-head">
+                  <strong>Bronze Medalist — Physics (Pra-KSM)</strong>
+                  <span class="meta">Banten Province</span>
+                </div>
+                <p>Provincial Pre-Madrasah Science Competition medalist in Physics.</p>
+              </li>
+              <li class="index-item">
+                <div class="index-item-head">
+                  <strong>Honorable Mention — Integrated Physics</strong>
+                  <span class="meta">KSM Tangerang</span>
+                </div>
+                <p>Madrasah Science Competition recognition in interdisciplinary physics.</p>
+              </li>
             </ul>
+          </div>
 
-            <div class="nav-actions">
-                <a href="#contact" class="btn btn-nav">Contact</a>
-                <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
-                    <span></span>
-                    <span></span>
-                </button>
+          <div>
+            <h3 class="column-heading">Organizations</h3>
+            <ul class="index-list">
+              <li class="index-item">
+                <div class="index-item-head">
+                  <strong>UKM LDK Syahid UIN Jakarta</strong>
+                  <span class="meta">2025 — Present</span>
+                </div>
+                <p>Superadmin &amp; Developer (Secretariat) and former Head of Syiar &amp; Keilmuan Division.</p>
+              </li>
+              <li class="index-item">
+                <div class="index-item-head">
+                  <strong>HIMTI UIN Syarif Hidayatullah</strong>
+                  <span class="meta">Jun 2025 — Present</span>
+                </div>
+                <p>Head of Department (PKPI), overseeing DTQ, ROTI, I-TALK, and Dev-Up programs.</p>
+              </li>
+              <li class="index-item">
+                <div class="index-item-head">
+                  <strong>Prisma Al-Makmur &amp; Komunitas Musala FST</strong>
+                  <span class="meta">2024 — Present</span>
+                </div>
+                <p>Secretary General at Prisma Al-Makmur and Founder &amp; Chairman of Komunitas Musala FST.</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact-band">
+      <div class="container">
+        <div class="contact-grid">
+          <div>
+            <p class="mono-label">Contact</p>
+            <h2 class="contact-heading">Open to software engineering roles, web projects, and officiating inquiries.</h2>
+            <p class="contact-copy">
+              If you would like to discuss full-stack web development, sports analytics, or collaboration, feel free to send an email directly.
+            </p>
+            <div class="contact-actions">
+              <a href="mailto:mu.fakhrialfarisi@gmail.com" class="btn btn-primary">
+                <i class="fas fa-paper-plane" aria-hidden="true"></i> Send Email
+              </a>
+              <button
+                type="button"
+                class="btn btn-secondary copy-email-btn"
+                data-email="mu.fakhrialfarisi@gmail.com"
+              >
+                <i class="fas fa-copy" aria-hidden="true"></i>
+                <span class="copy-label">Copy Email</span>
+              </button>
             </div>
-        </nav>
-    </header>
+          </div>
 
-    <main>
-        <!-- HERO SECTION -->
-        <section id="hero" class="section hero-section">
-            <div class="container">
-                <div class="hero-grid">
-                    <div class="hero-content">
-                        <div class="status-pill">
-                            <span class="live-dot"></span>
-                            <span>Available for Software Engineering &amp; Sports Analytics</span>
-                        </div>
-
-                        <h1 class="hero-title">
-                            Engineering Code.<br>
-                            Officiating with <span class="highlight-text">Precision</span>.
-                        </h1>
-
-                        <p class="hero-lead">
-                            I am <strong>Muhammad Fakhri Alfarisi</strong> — an Informatics Engineering student at UIN Jakarta (GPA 3.6), a <strong>Level 2 Licensed Provincial Futsal Referee</strong> (Asprov Banten), and a Hafidz 20 Juz. I bridge full-stack web engineering, sports kinetics, and community leadership to deliver high-impact digital solutions.
-                        </p>
-
-                        <div class="hero-cta-group">
-                            <a href="#projects" class="btn btn-primary">
-                                <i class="fas fa-folder-open"></i> Explore Work
-                            </a>
-                            <a href="#contact" class="btn btn-secondary">
-                                <i class="fas fa-paper-plane"></i> Get In Touch
-                            </a>
-                            <button class="btn btn-ghost copy-email-btn" data-email="mu.fakhrialfarisi@gmail.com" title="Copy Email">
-                                <i class="fas fa-copy"></i>
-                                <span class="copy-label">Copy Email</span>
-                            </button>
-                        </div>
-
-                        <div class="social-strip">
-                            <a href="https://www.linkedin.com/in/muhammad-fakhri-alfarisi-319904374/" target="_blank" rel="noopener noreferrer" class="social-chip" title="LinkedIn">
-                                <i class="fab fa-linkedin-in"></i> <span>LinkedIn</span>
-                            </a>
-                            <a href="https://github.com/Farisifakhri" target="_blank" rel="noopener noreferrer" class="social-chip" title="GitHub">
-                                <i class="fab fa-github"></i> <span>GitHub</span>
-                            </a>
-                            <a href="https://instagram.com/farisi_fakhri26" target="_blank" rel="noopener noreferrer" class="social-chip" title="Instagram">
-                                <i class="fab fa-instagram"></i> <span>Instagram</span>
-                            </a>
-                            <a href="mailto:mu.fakhrialfarisi@gmail.com" class="social-chip" title="Direct Email">
-                                <i class="fas fa-envelope"></i> <span>Email</span>
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="hero-visual">
-                        <div class="profile-card">
-                            <div class="profile-frame">
-                                <img src="img/profile.JPG" alt="Muhammad Fakhri Alfarisi" class="profile-img" loading="eager">
-                                <div class="profile-gradient-overlay"></div>
-                            </div>
-                            
-                            <div class="profile-tag referee-tag">
-                                <div class="tag-icon"><i class="fas fa-futbol"></i></div>
-                                <div>
-                                    <strong>Provincial Referee</strong>
-                                    <span>Asprov Banten · Level 2</span>
-                                </div>
-                            </div>
-
-                            <div class="profile-tag academic-tag">
-                                <div class="tag-icon"><i class="fas fa-laptop-code"></i></div>
-                                <div>
-                                    <strong>Informatics Eng.</strong>
-                                    <span>UIN Syarif Hidayatullah</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+          <div class="contact-details">
+            <div class="detail-row">
+              <span>Direct Email</span>
+              <a href="mailto:mu.fakhrialfarisi@gmail.com">mu.fakhrialfarisi@gmail.com</a>
             </div>
-        </section>
-
-        <!-- BENTO HIGHLIGHTS / STATS -->
-        <section id="about" class="section bento-section">
-            <div class="container">
-                <div class="section-label">
-                    <span class="mono-tag">// 01. SNAPSHOT</span>
-                    <h2 class="section-heading">Key Numbers &amp; Foundation</h2>
-                </div>
-
-                <div class="bento-grid">
-                    <!-- Bento Item 1: GPA -->
-                    <div class="bento-card bento-stat">
-                        <div class="bento-header">
-                            <span class="bento-badge"><i class="fas fa-graduation-cap"></i> Academic</span>
-                            <span class="bento-meta">UIN Jakarta '27</span>
-                        </div>
-                        <div class="stat-value-group">
-                            <span class="stat-number" data-target="3.6" data-decimal="true">3.6</span>
-                            <span class="stat-scale">/ 4.00</span>
-                        </div>
-                        <h3 class="bento-title">Informatics Engineering</h3>
-                        <p class="bento-desc">Focused on Software Engineering, Database Systems, Computer Networks, and Machine Learning algorithms.</p>
-                        <div class="course-pills">
-                            <span>Software Eng</span>
-                            <span>Databases</span>
-                            <span>Networks</span>
-                            <span>AI / ML</span>
-                        </div>
-                    </div>
-
-                    <!-- Bento Item 2: Officiating License -->
-                    <div class="bento-card bento-stat accent-card">
-                        <div class="bento-header">
-                            <span class="bento-badge referee-badge"><i class="fas fa-award"></i> Officiating</span>
-                            <span class="bento-meta">FIFA/PSSI Standards</span>
-                        </div>
-                        <div class="stat-value-group">
-                            <span class="stat-number">Level 2</span>
-                            <span class="stat-sub">Asprov Banten</span>
-                        </div>
-                        <h3 class="bento-title">Provincial Futsal Referee</h3>
-                        <p class="bento-desc">Officiating high-intensity matches with <strong>90/100</strong> signal evaluation score and split-second tactical judgment.</p>
-                        <div class="mini-metrics">
-                            <div class="metric-pill"><i class="fas fa-check"></i> 90/100 Signal Score</div>
-                            <div class="metric-pill"><i class="fas fa-check"></i> High-Stress Decisions</div>
-                        </div>
-                    </div>
-
-                    <!-- Bento Item 3: Digital Impact -->
-                    <div class="bento-card bento-stat">
-                        <div class="bento-header">
-                            <span class="bento-badge tech-badge"><i class="fas fa-globe"></i> Web System</span>
-                            <span class="bento-meta">ldksyah.id</span>
-                        </div>
-                        <div class="stat-value-group">
-                            <span class="stat-number" data-target="10" data-suffix="K+">10K+</span>
-                            <span class="stat-sub">Monthly Traffic</span>
-                        </div>
-                        <h3 class="bento-title">Lead Developer &amp; Superadmin</h3>
-                        <p class="bento-desc">Engineered digital portal with modern UI/UX, multi-role organizational archiving, and 99.9% operational reliability.</p>
-                    </div>
-
-                    <!-- Bento Item 4: Community & Halal Mentoring -->
-                    <div class="bento-card bento-stat">
-                        <div class="bento-header">
-                            <span class="bento-badge halal-badge"><i class="fas fa-certificate"></i> Halal Assurance</span>
-                            <span class="bento-meta">BPJPH Certified</span>
-                        </div>
-                        <div class="stat-value-group">
-                            <span class="stat-number" data-target="20" data-suffix="+">20+</span>
-                            <span class="stat-sub">MSMEs Guided</span>
-                        </div>
-                        <h3 class="bento-title">Halal Process Companion</h3>
-                        <p class="bento-desc">Assisting micro and small businesses through BPJPH certification standards with 100% compliance record.</p>
-                    </div>
-                </div>
+            <div class="detail-row">
+              <span>Location</span>
+              <strong>Tangerang, Banten &amp; Jakarta, Indonesia</strong>
             </div>
-        </section>
-
-        <!-- EXPERIENCE SECTION -->
-        <section id="experience" class="section experience-section">
-            <div class="container">
-                <div class="section-label">
-                    <span class="mono-tag">// 02. CAREER &amp; ROLES</span>
-                    <h2 class="section-heading">Professional Experience</h2>
-                </div>
-
-                <div class="timeline-container">
-                    <!-- Item 1: Futsal Referee -->
-                    <div class="timeline-card">
-                        <div class="timeline-meta-col">
-                            <span class="timeline-period">Feb 2026 — Present</span>
-                            <span class="timeline-org">Asprov PSSI Banten</span>
-                            <span class="role-pill referee-role">Sports Officiating</span>
-                        </div>
-                        <div class="timeline-content-col">
-                            <h3 class="timeline-role-title">Licensed Provincial Futsal Referee (Level 2)</h3>
-                            <p class="timeline-text">
-                                Officiate provincial-level futsal matches adhering strictly to FIFA and AFC Futsal Laws of the Game. Apply high-precision standardized signals, scoring <strong>90/100</strong> during provincial committee signal evaluations. Maintain high physical readiness and rapid situational awareness under match pressure.
-                            </p>
-                            <div class="timeline-tags">
-                                <span>FIFA/PSSI Laws</span>
-                                <span>Kinetic Decision-Making</span>
-                                <span>Provincial Tournaments</span>
-                                <span>Match Management</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Item 2: Halal Process Companion -->
-                    <div class="timeline-card">
-                        <div class="timeline-meta-col">
-                            <span class="timeline-period">Aug 2025 — Present</span>
-                            <span class="timeline-org">Istiqlal Halal Center</span>
-                            <span class="role-pill halal-role">BPJPH Compliance</span>
-                        </div>
-                        <div class="timeline-content-col">
-                            <h3 class="timeline-role-title">Halal Product Process Companion (Pendamping PPH)</h3>
-                            <p class="timeline-text">
-                                Guiding 20+ Micro, Small, and Medium Enterprises (MSMEs) through the halal certification self-declare process under BPJPH regulations. Audit production workflows, verify ingredient traceability, and ensure complete legal and standard compliance.
-                            </p>
-                            <div class="timeline-tags">
-                                <span>SJPH Standards</span>
-                                <span>Document Verification</span>
-                                <span>MSME Mentorship</span>
-                                <span>BPJPH Regulations</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Item 3: Aila Raeez Utama -->
-                    <div class="timeline-card">
-                        <div class="timeline-meta-col">
-                            <span class="timeline-period">Jan 2024 — Jul 2025</span>
-                            <span class="timeline-org">Aila Raeez Utama</span>
-                            <span class="role-pill tech-role">Administration &amp; Systems</span>
-                        </div>
-                        <div class="timeline-content-col">
-                            <h3 class="timeline-role-title">Administrative Assistant &amp; Systems Operator</h3>
-                            <p class="timeline-text">
-                                Managed data entry and verification for Umrah pilgrims on the Ministry of Religious Affairs' <strong>SISKOPATUH</strong> system, maintaining a 100% data accuracy rate across visa, flight manifests, and passport documentation.
-                            </p>
-                            <div class="timeline-tags">
-                                <span>SISKOPATUH System</span>
-                                <span>Data Integrity</span>
-                                <span>Manifest Validation</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Item 4: Ma'had al-Jami'ah -->
-                    <div class="timeline-card">
-                        <div class="timeline-meta-col">
-                            <span class="timeline-period">Jul 2024 — Jul 2025</span>
-                            <span class="timeline-org">Ma'had al-Jami'ah UIN Jakarta</span>
-                            <span class="role-pill org-role">Education &amp; Talent</span>
-                        </div>
-                        <div class="timeline-content-col">
-                            <h3 class="timeline-role-title">Staff of Skills and Education</h3>
-                            <p class="timeline-text">
-                                Designed and executed soft-skill and technical training curricula for residential students, led event management teams, and facilitated partnerships with external academic mentors.
-                            </p>
-                            <div class="timeline-tags">
-                                <span>Program Development</span>
-                                <span>Team Leadership</span>
-                                <span>Community Training</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <div class="detail-row">
+              <span>Profiles</span>
+              <div class="social-links-row">
+                <a href="https://www.linkedin.com/in/muhammad-fakhri-alfarisi-319904374/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://github.com/Farisifakhri" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://instagram.com/farisi_fakhri26" target="_blank" rel="noopener noreferrer">Instagram</a>
+              </div>
             </div>
-        </section>
+          </div>
+        </div>
 
-        <!-- FEATURED PROJECTS -->
-        <section id="projects" class="section projects-section">
-            <div class="container">
-                <div class="section-label">
-                    <span class="mono-tag">// 03. CASE STUDIES</span>
-                    <h2 class="section-heading">Featured Projects</h2>
-                </div>
+        <footer class="site-footer">
+          <p>© <span class="current-year">2026</span> Muhammad Fakhri Alfarisi.</p>
+          <p>UIN Syarif Hidayatullah Jakarta · Informatics Engineering</p>
+        </footer>
+      </div>
+    </section>
+  </main>
 
-                <div class="projects-grid">
-                    <!-- Project 1: LDK Syahid Portal -->
-                    <article class="project-card featured">
-                        <div class="project-header">
-                            <div class="project-badge-row">
-                                <span class="status-indicator-live"><i class="fas fa-circle"></i> Production</span>
-                                <span class="category-pill">Full-Stack Web</span>
-                            </div>
-                            <h3 class="project-title">LDK Syahid Digital Portal</h3>
-                        </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-                        <p class="project-summary">
-                            Comprehensive web portal serving 10,000+ monthly visitors for UKM LDK Syahid UIN Jakarta. Modernized UI/UX architecture, implemented multi-tier role permissions, centralized organizational records, and optimized response times.
-                        </p>
-
-                        <div class="project-tech-stack">
-                            <span>Laravel</span>
-                            <span>PHP 8</span>
-                            <span>MySQL</span>
-                            <span>Tailwind CSS</span>
-                            <span>REST API</span>
-                        </div>
-
-                        <div class="project-impact-row">
-                            <div class="impact-stat">
-                                <strong>10K+</strong>
-                                <small>Monthly Users</small>
-                            </div>
-                            <div class="impact-stat">
-                                <strong>99.9%</strong>
-                                <small>Uptime Rate</small>
-                            </div>
-                            <div class="impact-stat">
-                                <strong>Superadmin</strong>
-                                <small>Role Managed</small>
-                            </div>
-                        </div>
-
-                        <div class="project-footer-links">
-                            <a href="https://ldksyah.id" target="_blank" rel="noopener noreferrer" class="btn btn-card-primary">
-                                <i class="fas fa-arrow-up-right-from-square"></i> Visit Portal (ldksyah.id)
-                            </a>
-                            <a href="https://github.com/Farisifakhri" target="_blank" rel="noopener noreferrer" class="btn btn-card-ghost" title="Source Code">
-                                <i class="fab fa-github"></i>
-                            </a>
-                        </div>
-                    </article>
-
-                    <!-- Project 2: Sports Motion Analytics -->
-                    <article class="project-card">
-                        <div class="project-header">
-                            <div class="project-badge-row">
-                                <span class="status-indicator-dev"><i class="fas fa-circle"></i> Active Research</span>
-                                <span class="category-pill">AI / Computer Vision</span>
-                            </div>
-                            <h3 class="project-title">Sports Motion &amp; Referee Analytics</h3>
-                        </div>
-
-                        <p class="project-summary">
-                            Combining provincial futsal refereeing domain knowledge with Computer Vision to analyze referee positioning, sprint angles, and player cluster kinematics in match footage using YOLO and pose estimation models.
-                        </p>
-
-                        <div class="project-tech-stack">
-                            <span>Python</span>
-                            <span>YOLOv8</span>
-                            <span>OpenCV</span>
-                            <span>PyTorch</span>
-                            <span>Sports Kinematics</span>
-                        </div>
-
-                        <div class="project-impact-row">
-                            <div class="impact-stat">
-                                <strong>Pose Tracking</strong>
-                                <small>Kinetic Models</small>
-                            </div>
-                            <div class="impact-stat">
-                                <strong>Refereeing</strong>
-                                <small>Decision Support</small>
-                            </div>
-                        </div>
-
-                        <div class="project-footer-links">
-                            <a href="https://github.com/Farisifakhri" target="_blank" rel="noopener noreferrer" class="btn btn-card-secondary">
-                                <i class="fab fa-github"></i> View GitHub Repo
-                            </a>
-                        </div>
-                    </article>
-
-                    <!-- Project 3: Prisma Cup -->
-                    <article class="project-card">
-                        <div class="project-header">
-                            <div class="project-badge-row">
-                                <span class="status-indicator-done"><i class="fas fa-circle"></i> Delivered</span>
-                                <span class="category-pill">Sports Management</span>
-                            </div>
-                            <h3 class="project-title">Prisma Cup 2025 Operations</h3>
-                        </div>
-
-                        <p class="project-summary">
-                            End-to-end tournament coordination and bracket management for a multi-sport championship (Futsal, Badminton, E-Sports), overseeing match scheduling, referee delegations, and real-time score tracking for 200+ youth athletes.
-                        </p>
-
-                        <div class="project-tech-stack">
-                            <span>Tournament Systems</span>
-                            <span>Logistics</span>
-                            <span>200+ Athletes</span>
-                            <span>Scheduling</span>
-                        </div>
-
-                        <div class="project-impact-row">
-                            <div class="impact-stat">
-                                <strong>200+</strong>
-                                <small>Athletes Hosted</small>
-                            </div>
-                            <div class="impact-stat">
-                                <strong>3 Branches</strong>
-                                <small>Futsal, Badminton, E-Sport</small>
-                            </div>
-                        </div>
-
-                        <div class="project-footer-links">
-                            <a href="#leadership" class="btn btn-card-ghost-text">
-                                <i class="fas fa-sitemap"></i> View Leadership Role
-                            </a>
-                        </div>
-                    </article>
-
-                    <!-- Project 4: Handcrafted Portfolio -->
-                    <article class="project-card">
-                        <div class="project-header">
-                            <div class="project-badge-row">
-                                <span class="status-indicator-live"><i class="fas fa-circle"></i> Live</span>
-                                <span class="category-pill">Web Architecture</span>
-                            </div>
-                            <h3 class="project-title">Bespoke Engineering Portfolio</h3>
-                        </div>
-
-                        <p class="project-summary">
-                            Custom-built, high-performance portfolio crafted with modern CSS variables, Bento Grid layout, accessible contrast, and zero heavyweight runtime dependencies.
-                        </p>
-
-                        <div class="project-tech-stack">
-                            <span>HTML5 Semantic</span>
-                            <span>Modern CSS</span>
-                            <span>Vanilla JS</span>
-                            <span>Responsive</span>
-                        </div>
-
-                        <div class="project-impact-row">
-                            <div class="impact-stat">
-                                <strong>100</strong>
-                                <small>Lighthouse Target</small>
-                            </div>
-                            <div class="impact-stat">
-                                <strong>0 KB</strong>
-                                <small>Framework Bloat</small>
-                            </div>
-                        </div>
-
-                        <div class="project-footer-links">
-                            <a href="https://github.com/Farisifakhri" target="_blank" rel="noopener noreferrer" class="btn btn-card-secondary">
-                                <i class="fab fa-github"></i> Repository
-                            </a>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- LEADERSHIP & ORGANIZATIONS -->
-        <section id="leadership" class="section leadership-section">
-            <div class="container">
-                <div class="section-label">
-                    <span class="mono-tag">// 04. IMPACT &amp; STEWARDSHIP</span>
-                    <h2 class="section-heading">Leadership &amp; Governance</h2>
-                </div>
-
-                <div class="leadership-grid">
-                    <!-- Card 1: UKM LDK Syahid -->
-                    <div class="leader-card spotlight">
-                        <div class="leader-card-header">
-                            <div class="leader-icon-box"><i class="fas fa-laptop-code"></i></div>
-                            <div>
-                                <span class="leader-tenure">Feb 2026 — Present &amp; 2025</span>
-                                <h3 class="leader-title">UKM LDK Syahid UIN Jakarta</h3>
-                                <span class="leader-org">Superadmin &amp; Division Head</span>
-                            </div>
-                        </div>
-                        <ul class="leader-bullet-list">
-                            <li><strong>Superadmin &amp; Developer (Secretariat):</strong> Spearhead digital archiving standard operating procedures and manage full-stack operations of <em>ldksyah.id</em>.</li>
-                            <li><strong>Head of Syiar &amp; Keilmuan Division (2025):</strong> Led an 8-member core team, successfully organized <em>Syahid Fair</em> with 100+ participants, and launched the "Syahid Carrier" career series.</li>
-                        </ul>
-                    </div>
-
-                    <!-- Card 2: HIMTI -->
-                    <div class="leader-card">
-                        <div class="leader-card-header">
-                            <div class="leader-icon-box"><i class="fas fa-microchip"></i></div>
-                            <div>
-                                <span class="leader-tenure">Jun 2025 — Present</span>
-                                <h3 class="leader-title">HIMTI UIN Syarif Hidayatullah</h3>
-                                <span class="leader-org">Head of Department (PKPI)</span>
-                            </div>
-                        </div>
-                        <p class="leader-desc">
-                            Directing core student development programs (DTQ, ROTI, I-TALK, Dev-Up) across soft skills and technical competencies, achieving 96% reading proficiency metrics for new students.
-                        </p>
-                    </div>
-
-                    <!-- Card 3: Prisma Al-Makmur -->
-                    <div class="leader-card">
-                        <div class="leader-card-header">
-                            <div class="leader-icon-box"><i class="fas fa-sitemap"></i></div>
-                            <div>
-                                <span class="leader-tenure">Jan 2024 — Present</span>
-                                <h3 class="leader-title">Prisma Al-Makmur</h3>
-                                <span class="leader-org">Secretary General</span>
-                            </div>
-                        </div>
-                        <p class="leader-desc">
-                            Directing administrative procedures and logistics for 40+ active members. Digitized organizational records, reducing document retrieval overhead by 80%.
-                        </p>
-                    </div>
-
-                    <!-- Card 4: Komunitas Musala FST -->
-                    <div class="leader-card">
-                        <div class="leader-card-header">
-                            <div class="leader-icon-box"><i class="fas fa-mosque"></i></div>
-                            <div>
-                                <span class="leader-tenure">Aug 2025 — Present</span>
-                                <h3 class="leader-title">Komunitas Musala FST</h3>
-                                <span class="leader-org">Founder &amp; Chairman</span>
-                            </div>
-                        </div>
-                        <p class="leader-desc">
-                            Pioneered the faculty prayer hall community, drafted foundational bylaws (AD/ART), and coordinated full interior revitalization and official inauguration of the 1st floor prayer hall.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- SKILLS & TECHNICAL CAPABILITIES -->
-        <section id="skills" class="section skills-section">
-            <div class="container">
-                <div class="section-label">
-                    <span class="mono-tag">// 05. ARSENAL</span>
-                    <h2 class="section-heading">Technical &amp; Professional Stack</h2>
-                </div>
-
-                <div class="skills-matrix-grid">
-                    <!-- Column 1: Software Engineering -->
-                    <div class="matrix-card">
-                        <div class="matrix-card-header">
-                            <i class="fas fa-code"></i>
-                            <h3>Software Engineering</h3>
-                        </div>
-                        <div class="skill-category">
-                            <span class="category-name">Programming Languages</span>
-                            <div class="pill-group">
-                                <span class="skill-pill">Python</span>
-                                <span class="skill-pill">PHP</span>
-                                <span class="skill-pill">JavaScript</span>
-                                <span class="skill-pill">Java</span>
-                                <span class="skill-pill">C++</span>
-                                <span class="skill-pill">SQL</span>
-                            </div>
-                        </div>
-                        <div class="skill-category">
-                            <span class="category-name">Frameworks &amp; Web</span>
-                            <div class="pill-group">
-                                <span class="skill-pill highlight">Laravel</span>
-                                <span class="skill-pill">HTML5 / CSS3</span>
-                                <span class="skill-pill">Tailwind CSS</span>
-                                <span class="skill-pill">RESTful APIs</span>
-                                <span class="skill-pill">MySQL</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Column 2: Systems, Networks & Tools -->
-                    <div class="matrix-card">
-                        <div class="matrix-card-header">
-                            <i class="fas fa-server"></i>
-                            <h3>Infrastructure &amp; AI</h3>
-                        </div>
-                        <div class="skill-category">
-                            <span class="category-name">Systems &amp; DevOps</span>
-                            <div class="pill-group">
-                                <span class="skill-pill highlight">Red Hat Linux</span>
-                                <span class="skill-pill">Git / GitHub</span>
-                                <span class="skill-pill">Cisco CCNA Routing</span>
-                                <span class="skill-pill">Computer Networks</span>
-                                <span class="skill-pill">System Admin</span>
-                            </div>
-                        </div>
-                        <div class="skill-category">
-                            <span class="category-name">AI &amp; Data Tools</span>
-                            <div class="pill-group">
-                                <span class="skill-pill">YOLO Object Detection</span>
-                                <span class="skill-pill">OpenCV</span>
-                                <span class="skill-pill">Machine Learning</span>
-                                <span class="skill-pill">Canva Pro</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Column 3: Specialized Competencies & Languages -->
-                    <div class="matrix-card">
-                        <div class="matrix-card-header">
-                            <i class="fas fa-bullseye"></i>
-                            <h3>Domain Competencies</h3>
-                        </div>
-                        <div class="skill-category">
-                            <span class="category-name">Officiating &amp; Auditing</span>
-                            <div class="pill-group">
-                                <span class="skill-pill referee">Futsal Officiating (FIFA/AFC)</span>
-                                <span class="skill-pill halal">SJPH Halal Compliance (BPJPH)</span>
-                                <span class="skill-pill">Project Operations</span>
-                                <span class="skill-pill">Public Speaking</span>
-                            </div>
-                        </div>
-                        <div class="skill-category">
-                            <span class="category-name">Natural Languages</span>
-                            <div class="pill-group">
-                                <span class="skill-pill">Indonesian (Native)</span>
-                                <span class="skill-pill">English (Professional)</span>
-                                <span class="skill-pill">Arabic (Intermediate)</span>
-                                <span class="skill-pill">Turkish (Elementary)</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- HONORS, CERTIFICATIONS & FAITH -->
-        <section id="honors" class="section honors-section">
-            <div class="container">
-                <div class="section-label">
-                    <span class="mono-tag">// 06. ACCOLADES</span>
-                    <h2 class="section-heading">Honors &amp; Certifications</h2>
-                </div>
-
-                <div class="honors-layout">
-                    <!-- Honors Column -->
-                    <div class="honors-column">
-                        <h3 class="column-subtitle"><i class="fas fa-trophy"></i> Major Honors</h3>
-                        
-                        <div class="honor-card gold-border">
-                            <div class="honor-icon"><i class="fas fa-book-quran"></i></div>
-                            <div class="honor-info">
-                                <h4>Hafidz 20 Juz</h4>
-                                <p>Memorizer of 20 Chapters of the Holy Qur'an with mutqin standards.</p>
-                                <span class="honor-meta">Spiritual &amp; Intellectual Discipline</span>
-                            </div>
-                        </div>
-
-                        <div class="honor-card">
-                            <div class="honor-icon"><i class="fas fa-medal"></i></div>
-                            <div class="honor-info">
-                                <h4>Bronze Medalist — Physics (Pra-KSM)</h4>
-                                <p>Pre-Madrasah Science Competition across Banten Province.</p>
-                                <span class="honor-meta">Provincial Scientific Achievement</span>
-                            </div>
-                        </div>
-
-                        <div class="honor-card">
-                            <div class="honor-icon"><i class="fas fa-award"></i></div>
-                            <div class="honor-info">
-                                <h4>Honorable Mention — Integrated Physics</h4>
-                                <p>Madrasah Science Competition (KSM) South Tangerang / Tangerang Regency.</p>
-                                <span class="honor-meta">Interdisciplinary Science</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Certifications Column -->
-                    <div class="honors-column">
-                        <h3 class="column-subtitle"><i class="fas fa-certificate"></i> Verified Certifications</h3>
-                        
-                        <div class="cert-card-list">
-                            <div class="cert-item">
-                                <div class="cert-check"><i class="fas fa-check"></i></div>
-                                <div>
-                                    <strong>Futsal Referee Level 2 Licensed</strong>
-                                    <span>Asprov PSSI Banten (Provincial License)</span>
-                                </div>
-                            </div>
-
-                            <div class="cert-item">
-                                <div class="cert-check"><i class="fas fa-check"></i></div>
-                                <div>
-                                    <strong>Pendamping Proses Produk Halal (PPH)</strong>
-                                    <span>Badan Penyelenggara Jaminan Produk Halal (BPJPH)</span>
-                                </div>
-                            </div>
-
-                            <div class="cert-item">
-                                <div class="cert-check"><i class="fas fa-check"></i></div>
-                                <div>
-                                    <strong>Red Hat System Administration I &amp; II (RH124 &amp; RH134)</strong>
-                                    <span>Red Hat Academy Enterprise Linux</span>
-                                </div>
-                            </div>
-
-                            <div class="cert-item">
-                                <div class="cert-check"><i class="fas fa-check"></i></div>
-                                <div>
-                                    <strong>CCNA: Introduction to Networks &amp; Switching Essentials</strong>
-                                    <span>Cisco Networking Academy</span>
-                                </div>
-                            </div>
-
-                            <div class="cert-item">
-                                <div class="cert-check"><i class="fas fa-check"></i></div>
-                                <div>
-                                    <strong>Oracle Java Fundamentals</strong>
-                                    <span>Oracle Academy</span>
-                                </div>
-                            </div>
-
-                            <div class="cert-item">
-                                <div class="cert-check"><i class="fas fa-check"></i></div>
-                                <div>
-                                    <strong>Python &amp; SQL Database Programming</strong>
-                                    <span>Certified Class Completion</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- BEYOND THE CODE -->
-        <section id="passions" class="section passions-section">
-            <div class="container">
-                <div class="section-label">
-                    <span class="mono-tag">// 07. PERSONAL</span>
-                    <h2 class="section-heading">Beyond The Code</h2>
-                </div>
-
-                <div class="passions-grid">
-                    <div class="passion-card">
-                        <i class="fas fa-plane-departure"></i>
-                        <h4>Aviation</h4>
-                        <span>Flight dynamics &amp; aerospace engineering</span>
-                    </div>
-                    <div class="passion-card">
-                        <i class="fas fa-train"></i>
-                        <h4>Railways</h4>
-                        <span>Transit infrastructure &amp; locomotive kinetics</span>
-                    </div>
-                    <div class="passion-card">
-                        <i class="fas fa-futbol"></i>
-                        <h4>Galatasaray</h4>
-                        <span>Tactical football &amp; global fanbase</span>
-                    </div>
-                    <div class="passion-card">
-                        <i class="fas fa-book-open"></i>
-                        <h4>Tere Liye</h4>
-                        <span>Indonesian literature &amp; storytelling</span>
-                    </div>
-                    <div class="passion-card">
-                        <i class="fas fa-tv"></i>
-                        <h4>Anime</h4>
-                        <span>Storyboarding &amp; Japanese visual culture</span>
-                    </div>
-                    <div class="passion-card">
-                        <i class="fas fa-quran"></i>
-                        <h4>Tahfidz</h4>
-                        <span>Continuous Quranic memorization &amp; muraja'ah</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- CONTACT & FOOTER -->
-        <section id="contact" class="section contact-section">
-            <div class="container">
-                <div class="contact-box">
-                    <div class="contact-header">
-                        <span class="status-pill inline">
-                            <span class="live-dot"></span>
-                            <span>Get In Touch</span>
-                        </span>
-                        <h2 class="contact-title">Let's collaborate on software, sports analytics, or officiating.</h2>
-                        <p class="contact-lead">
-                            Whether you have an engineering project, a sports data initiative, or want to connect — feel free to drop a message.
-                        </p>
-                    </div>
-
-                    <div class="contact-action-bar">
-                        <div class="direct-contact-item">
-                            <i class="fas fa-envelope-open-text"></i>
-                            <div class="direct-info">
-                                <small>Direct Email</small>
-                                <strong id="email-text">mu.fakhrialfarisi@gmail.com</strong>
-                            </div>
-                            <button class="btn btn-secondary copy-email-btn" data-email="mu.fakhrialfarisi@gmail.com">
-                                <i class="fas fa-copy"></i> Copy
-                            </button>
-                            <a href="mailto:mu.fakhrialfarisi@gmail.com" class="btn btn-primary">
-                                <i class="fas fa-paper-plane"></i> Send Email
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="contact-meta-row">
-                        <div class="location-badge">
-                            <i class="fas fa-map-pin"></i> Tangerang, Banten &amp; Jakarta, Indonesia
-                        </div>
-                        <div class="footer-social-links">
-                            <a href="https://www.linkedin.com/in/muhammad-fakhri-alfarisi-319904374/" target="_blank" rel="noopener noreferrer" title="LinkedIn">
-                                <i class="fab fa-linkedin-in"></i>
-                            </a>
-                            <a href="https://github.com/Farisifakhri" target="_blank" rel="noopener noreferrer" title="GitHub">
-                                <i class="fab fa-github"></i>
-                            </a>
-                            <a href="https://instagram.com/farisi_fakhri26" target="_blank" rel="noopener noreferrer" title="Instagram">
-                                <i class="fab fa-instagram"></i>
-                            </a>
-                            <a href="mailto:mu.fakhrialfarisi@gmail.com" title="Email">
-                                <i class="fas fa-envelope"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <footer class="site-footer">
-                    <p>© 2026 Muhammad Fakhri Alfarisi. Handcrafted with semantic HTML &amp; modern CSS.</p>
-                </footer>
-            </div>
-        </section>
-    </main>
-
-    <!-- Toast Notification for Copy Email -->
-    <div id="toast" class="toast" role="alert" aria-live="polite">Email copied to clipboard!</div>
-
-    <script src="script.js"></script>
+  <script defer src="js/navigation.js"></script>
+  <script defer src="js/clipboard.js"></script>
+  <script defer src="script.js"></script>
 </body>
 </html>
