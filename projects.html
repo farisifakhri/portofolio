@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects — Muhammad Fakhri Alfarisi</title>
+  <meta name="description" content="Case studies by Muhammad Fakhri Alfarisi: LPMQ Tashih Hub, LDK Syahid Digital Portal, Sports Motion & Referee Analytics, and Prisma Cup 2025.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css?v=3.0">
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="site-brand">
+        <span class="brand-name">Muhammad Fakhri Alfarisi</span>
+        <span class="brand-role">Informatics · Banten</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="site-menu"
+        >
+          <i class="fas fa-bars" aria-hidden="true"></i>
+          <span>Menu</span>
+        </button>
+
+        <ul class="nav-menu" id="site-menu">
+          <li><a href="index.html" class="nav-link">Overview</a></li>
+          <li><a href="experience.html" class="nav-link">Experience</a></li>
+          <li><a href="projects.html" class="nav-link" aria-current="page">Projects</a></li>
+          <li><a href="leadership.html" class="nav-link">Leadership</a></li>
+        </ul>
+
+        <a href="#contact" class="nav-cta">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="page-intro">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Overview</a>
+          <span aria-hidden="true">/</span>
+          <span>Projects</span>
+        </nav>
+        <h1 class="page-title">Selected Systems &amp; Case Studies</h1>
+        <p class="page-lead">
+          Production web platforms, government service digitization, computer vision research, and large-scale tournament operations.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section--first">
+      <div class="container">
+        <div class="case-studies">
+          <!-- Case Study 1: LPMQ Tashih Hub -->
+          <article class="case-card case-card--featured">
+            <div class="case-top">
+              <span class="status-tag status-tag--live">Internship Deliverable · Aug–Nov 2026</span>
+              <span class="case-meta">Full-Stack GovTech · LPMQ Kementerian Agama RI</span>
+            </div>
+            <h2 class="case-title">LPMQ Tashih Hub — Qur'an Manuscript Certification Platform</h2>
+            <p class="case-summary">
+              Built during my Web Developer internship at Lajnah Pentashihan Mushaf Al-Qur'an (LPMQ), Ministry of Religious Affairs RI. The platform digitizes the end-to-end public service lifecycle for Qur'an manuscript certification (<em>pentashihan</em>): legal-entity publisher onboarding, physical A4 master intake, administrative verification (<code>TL.01</code>), SIMPONI PNBP payment validation, BAST handovers, juz-range assignment for 6 core pentashihan teams, mandatory pre-press dummy inspection, and QR-verified digital Surat Tanda Tashih (STT) issuance.
+            </p>
+            <div class="case-specs">
+              <div class="spec-item">
+                <strong>8 RBAC Roles</strong>
+                <span>Penerbit, Admin Internal, Verifikator, Distributor, Pentashih, Dokumentator, Kepala LPMQ, Superadmin</span>
+              </div>
+              <div class="spec-item">
+                <strong>Security &amp; Audit</strong>
+                <span>DOMPurify anti-XSS, IDOR mitigation, atomic numbering, working-day SLA</span>
+              </div>
+              <div class="spec-item">
+                <strong>Automated QA</strong>
+                <span>Unit tests, isolated backend tests, Vitest &amp; Playwright E2E</span>
+              </div>
+            </div>
+            <div class="case-footer">
+              <div class="tag-row">
+                <span class="tag-chip">React 18</span>
+                <span class="tag-chip">Vite 5</span>
+                <span class="tag-chip">Tailwind CSS</span>
+                <span class="tag-chip">TipTap</span>
+                <span class="tag-chip">Node.js 20</span>
+                <span class="tag-chip">Express 4</span>
+                <span class="tag-chip">Prisma ORM</span>
+                <span class="tag-chip">MySQL 8</span>
+              </div>
+              <a href="https://github.com/farisifakhri/lpmqtashihhub" target="_blank" rel="noopener noreferrer" class="btn-inline">
+                GitHub Repository <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- Case Study 2: LDK Syahid Portal -->
+          <article class="case-card">
+            <div class="case-top">
+              <span class="status-tag status-tag--live">Production</span>
+              <span class="case-meta">Full-Stack Web · UKM LDK Syahid UIN Jakarta</span>
+            </div>
+            <h2 class="case-title">LDK Syahid Digital Portal</h2>
+            <p class="case-summary">
+              Comprehensive organizational web portal serving 10,000+ monthly visitors for UKM LDK Syahid UIN Jakarta. Rebuilt the interface architecture, introduced multi-tier role permissions, centralized organizational records, and improved page response times.
+            </p>
+            <div class="case-specs">
+              <div class="spec-item">
+                <strong>10K+</strong>
+                <span>Monthly visitors</span>
+              </div>
+              <div class="spec-item">
+                <strong>99.9%</strong>
+                <span>Operational uptime</span>
+              </div>
+              <div class="spec-item">
+                <strong>Superadmin</strong>
+                <span>Multi-role access governance</span>
+              </div>
+            </div>
+            <div class="case-footer">
+              <div class="tag-row">
+                <span class="tag-chip">Laravel</span>
+                <span class="tag-chip">PHP 8</span>
+                <span class="tag-chip">MySQL</span>
+                <span class="tag-chip">Tailwind CSS</span>
+                <span class="tag-chip">REST API</span>
+              </div>
+              <div class="case-links">
+                <a href="https://ldksyah.id" target="_blank" rel="noopener noreferrer" class="btn-inline">
+                  Visit ldksyah.id <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                </a>
+                <a href="https://github.com/Farisifakhri" target="_blank" rel="noopener noreferrer" class="btn-inline">
+                  GitHub <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <div class="projects-two-col">
+            <!-- Case Study 3: Sports Motion Analytics -->
+            <article class="case-card">
+              <div class="case-top">
+                <span class="status-tag">Active Research</span>
+                <span class="case-meta">AI / Computer Vision</span>
+              </div>
+              <h2 class="case-title">Sports Motion &amp; Referee Analytics</h2>
+              <p class="case-summary">
+                Combining provincial futsal officiating expertise with computer vision to analyze referee positioning, sprint angles, and player cluster kinematics in match footage using YOLO and pose estimation models.
+              </p>
+              <div class="tag-row tag-row--spaced">
+                <span class="tag-chip">Python</span>
+                <span class="tag-chip">YOLOv8</span>
+                <span class="tag-chip">OpenCV</span>
+                <span class="tag-chip">PyTorch</span>
+              </div>
+              <div class="case-footer">
+                <a href="https://github.com/Farisifakhri" target="_blank" rel="noopener noreferrer" class="btn-inline">
+                  View on GitHub <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                </a>
+              </div>
+            </article>
+
+            <!-- Case Study 4: Prisma Cup -->
+            <article class="case-card">
+              <div class="case-top">
+                <span class="status-tag">Delivered · 2025</span>
+                <span class="case-meta">Sports Operations</span>
+              </div>
+              <h2 class="case-title">Prisma Cup 2025 Operations</h2>
+              <p class="case-summary">
+                End-to-end tournament coordination and bracket administration across three competitive branches (Futsal, Badminton, and E-Sports), overseeing match scheduling, referee assignments, and live score tracking for 200+ youth athletes.
+              </p>
+              <div class="tag-row tag-row--spaced">
+                <span class="tag-chip">Tournament Systems</span>
+                <span class="tag-chip">200+ Athletes</span>
+                <span class="tag-chip">3 Sports Branches</span>
+              </div>
+              <div class="case-footer">
+                <a href="leadership.html" class="btn-inline">
+                  View Leadership Context <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact-band">
+      <div class="container">
+        <div class="contact-grid">
+          <div>
+            <p class="mono-label">Contact</p>
+            <h2 class="contact-heading">Interested in working together on a web application?</h2>
+            <p class="contact-copy">
+              Whether it's full-stack web engineering, workflow digitization, or sports analytics research, feel free to get in touch.
+            </p>
+            <div class="contact-actions">
+              <a href="mailto:mu.fakhrialfarisi@gmail.com" class="btn btn-primary">
+                <i class="fas fa-paper-plane" aria-hidden="true"></i> Send Email
+              </a>
+              <button
+                type="button"
+                class="btn btn-secondary copy-email-btn"
+                data-email="mu.fakhrialfarisi@gmail.com"
+              >
+                <i class="fas fa-copy" aria-hidden="true"></i>
+                <span class="copy-label">Copy Email</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="contact-details">
+            <div class="detail-row">
+              <span>Direct Email</span>
+              <a href="mailto:mu.fakhrialfarisi@gmail.com">mu.fakhrialfarisi@gmail.com</a>
+            </div>
+            <div class="detail-row">
+              <span>Location</span>
+              <strong>Tangerang, Banten &amp; Jakarta, Indonesia</strong>
+            </div>
+            <div class="detail-row">
+              <span>Profiles</span>
+              <div class="social-links-row">
+                <a href="https://www.linkedin.com/in/muhammad-fakhri-alfarisi-319904374/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://github.com/Farisifakhri" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://instagram.com/farisi_fakhri26" target="_blank" rel="noopener noreferrer">Instagram</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="site-footer">
+          <p>© <span class="current-year">2026</span> Muhammad Fakhri Alfarisi.</p>
+          <p>UIN Syarif Hidayatullah Jakarta · Informatics Engineering</p>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script defer src="js/navigation.js"></script>
+  <script defer src="js/clipboard.js"></script>
+  <script defer src="script.js"></script>
+</body>
+</html>
